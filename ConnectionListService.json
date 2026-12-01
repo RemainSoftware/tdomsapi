@@ -2,7 +2,7 @@
   "openapi" : "3.0.3",
   "info" : {
     "title" : "OMS Connection List Service",
-    "description" : "Use this API to manage a TD/OMS connection list. A connection list is the set of objects selected to be connected to a task. It acts as the staging area or shopping cart before actually connecting the object to the task. The service supports IBM i objects and IFS stream files. Use /add to add an object or IFS object to the connection list, /process to process the selected connection list by connecting the objects to the tasl, /delete to remove entries from the connection list, and /change to change the solution type for an entry. All operations require a bearer JWT token.",
+    "description" : "Use this API to manage a TD/OMS connection list. A connection list is the set of objects selected to be connected to a task. It acts as the staging area or shopping cart before actually connecting the object to the task. The service supports IBM i objects and IFS stream files. Use /add to add an object or IFS object to the connection list, /process to process selected entries, /delete to remove entries from the list, and /change to change the solution type for an entry. For source-file members, objectCode identifies the source file and memberCode identifies the member. For IFS stream files, provide the full path and the object identity registered in TD/OMS. In /process, /delete, and /change, *ALL selects eligible entries for the specified application, task, and connection list. All operations require a bearer JWT token.",
     "contact" : {
       "name" : "Remain Software",
       "url" : "https://remainsoftware.com",
@@ -15,10 +15,10 @@
     "version" : "0.0.1",
     "x-restgeninfo" : {
       "server" : "https://plato.remainsoftware.com:45111/generator",
-      "library" : "V15T0332",
+      "library" : "V19T0122",
       "file" : "ConnectionListService.json",
-      "srclibrary" : "V15T0332S",
-      "object" : "@OMQRCL"
+      "srclibrary" : "V19T0122S",
+      "object" : "OMQRCL"
     }
   },
   "servers" : [ {
@@ -54,11 +54,11 @@
   "paths" : {
     "/add" : {
       "summary" : "Add an object to the connection list",
-      "description" : "Adds an IBM i object or IFS stream file to the current user's TD/OMS connection list. Use this operation when the user wants to stage or select an object for later TD/OMS processing. For IBM i objects, set ifsObject to *OBJC. For IFS stream files, set objectType to *STMF and provide the full ifsObject path.",
+      "description" : "Adds an IBM i object or IFS stream file to the current user's TD/OMS connection list. Use this operation when staging an object for later TD/OMS processing. For IBM i objects, set ifsObject to *OBJC. For source-file members, specify the source file, confirmed library, and member. For IFS stream files, set objectType to *STMF and provide the full ifsObject path and TD/OMS-registered object identity. connectWithRules controls whether connection rules are applied.",
       "post" : {
         "tags" : [ "Connection List" ],
         "summary" : "Add an object to the connection list",
-        "description" : "Adds an IBM i object or IFS stream file to the current user's TD/OMS connection list. Use this operation when the user wants to stage or select an object for later TD/OMS processing. For IBM i objects, set ifsObject to *OBJC. For IFS stream files, set objectType to *STMF and provide the full ifsObject path.",
+        "description" : "Adds an IBM i object or IFS stream file to the current user's TD/OMS connection list. Use this operation when staging an object for later TD/OMS processing. For IBM i objects, set ifsObject to *OBJC. For source-file members, specify the source file, confirmed library, and member. For IFS stream files, set objectType to *STMF and provide the full ifsObject path and TD/OMS-registered object identity. connectWithRules controls whether connection rules are applied.",
         "operationId" : "addConnectionList",
         "requestBody" : {
           "description" : "Object, task, and processing options for adding an entry to the connection list.",
@@ -103,11 +103,9 @@
           },
           "401" : {
             "$ref" : "#/components/responses/Unauthorized"
-          },
-          "404" : {
-            "$ref" : "#/components/responses/NotFound"
           }
         },
+        "callbacks" : { },
         "security" : [ {
           "JWT" : [ ]
         } ],
@@ -123,11 +121,11 @@
     },
     "/process" : {
       "summary" : "Process connection list entries",
-      "description" : "Processes the selected object, IFS stream file, or wildcard selection from a TD/OMS connection list. Use this operation after entries have been added and the user asks to process or execute the connection list action. Set forced to 1 only when the user explicitly asks to force processing.",
+      "description" : "Processes the selected object, IFS stream file, or wildcard selection from a TD/OMS connection list. Use this operation after entries have been added and the user asks to process or execute the connection list action. *ALL selects eligible entries for the specified application, task, and connection list. Set forced to 1 only when the user explicitly asks to force processing.",
       "post" : {
         "tags" : [ "Connection List" ],
         "summary" : "Process connection list entries",
-        "description" : "Processes the selected object, IFS stream file, or wildcard selection from a TD/OMS connection list. Use this operation after entries have been added and the user asks to process or execute the connection list action. Set forced to 1 only when the user explicitly asks to force processing.",
+        "description" : "Processes the selected object, IFS stream file, or wildcard selection from a TD/OMS connection list. Use this operation after entries have been added and the user asks to process or execute the connection list action. *ALL selects eligible entries for the specified application, task, and connection list. Set forced to 1 only when the user explicitly asks to force processing.",
         "operationId" : "processConnectionList",
         "requestBody" : {
           "description" : "Object selection and processing options for processing connection list entries.",
@@ -168,11 +166,9 @@
           },
           "401" : {
             "$ref" : "#/components/responses/Unauthorized"
-          },
-          "404" : {
-            "$ref" : "#/components/responses/NotFound"
           }
         },
+        "callbacks" : { },
         "security" : [ {
           "JWT" : [ ]
         } ],
@@ -188,11 +184,11 @@
     },
     "/delete" : {
       "summary" : "Delete entries from the connection list",
-      "description" : "Deletes selected entries from a TD/OMS connection list. Use this operation when the user wants to remove an object from the list, not when the user wants to delete the object from IBM i or from IFS storage.",
+      "description" : "Deletes selected entries from a TD/OMS connection list. Use this operation when the user wants to remove an object from the list, not when the user wants to delete the object from IBM i or from IFS storage. *ALL selects eligible entries for the specified application, task, and connection list.",
       "post" : {
         "tags" : [ "Connection List" ],
         "summary" : "Delete entries from the connection list",
-        "description" : "Deletes selected entries from a TD/OMS connection list. Use this operation when the user wants to remove an object from the list, not when the user wants to delete the object from IBM i or from IFS storage.",
+        "description" : "Deletes selected entries from a TD/OMS connection list. Use this operation when the user wants to remove an object from the list, not when the user wants to delete the object from IBM i or from IFS storage. *ALL selects eligible entries for the specified application, task, and connection list.",
         "operationId" : "deleteConnectionList",
         "requestBody" : {
           "description" : "Object selection data for removing entries from the connection list.",
@@ -233,11 +229,9 @@
           },
           "401" : {
             "$ref" : "#/components/responses/Unauthorized"
-          },
-          "404" : {
-            "$ref" : "#/components/responses/NotFound"
           }
         },
+        "callbacks" : { },
         "security" : [ {
           "JWT" : [ ]
         } ],
@@ -253,11 +247,11 @@
     },
     "/change" : {
       "summary" : "Change a connection list entry",
-      "description" : "Changes a selected connection list entry, including its solution type. Use this operation when the user wants to alter how an existing entry will be handled, for example changing the solution type to *COMPILE.",
+      "description" : "Changes a selected connection list entry, including its solution type. Use this operation when the user wants to alter how an existing entry will be handled, for example changing the solution type to *COMPILE. *ALL selects eligible entries for the specified application, task, and connection list.",
       "post" : {
         "tags" : [ "Connection List" ],
         "summary" : "Change a connection list entry",
-        "description" : "Changes a selected connection list entry, including its solution type. Use this operation when the user wants to alter how an existing entry will be handled, for example changing the solution type to *COMPILE.",
+        "description" : "Changes a selected connection list entry, including its solution type. Use this operation when the user wants to alter how an existing entry will be handled, for example changing the solution type to *COMPILE. *ALL selects eligible entries for the specified application, task, and connection list.",
         "operationId" : "changeConnectionList",
         "requestBody" : {
           "description" : "Updated object selection and solution type for the connection list entry.",
@@ -298,11 +292,9 @@
           },
           "401" : {
             "$ref" : "#/components/responses/Unauthorized"
-          },
-          "404" : {
-            "$ref" : "#/components/responses/NotFound"
           }
         },
+        "callbacks" : { },
         "security" : [ {
           "JWT" : [ ]
         } ],
@@ -310,7 +302,7 @@
           "session" : false,
           "jwtlogin" : false,
           "suffix" : "04",
-          "generate" : true
+          "generate" : false
         },
         "x-ai-action" : "change",
         "x-ai-usage-note" : "Before calling this operation, collect the TD/OMS application code, task number, object identity, object type, and whether the target is an IBM i object or an IFS stream file. Use defaults only when the user did not provide a value and the default is explicitly defined in the schema."
@@ -341,15 +333,13 @@
             "maxLength" : 10,
             "type" : "string",
             "description" : "TD/OMS task number that contains or receives the selected object. Example: T0497.",
-            "example" : "XT0497",
-            "default" : ""
+            "example" : "XT0497"
           },
           "objectCode" : {
             "maxLength" : 12,
             "type" : "string",
-            "description" : "IBM i object name, IFS object selector, or wildcard depending on the operation. For /add, pass the object name such as PFCONV or an IFS stream file name such as dashboard.js. For /process, /delete, and /change, use *ALL to select all eligible entries or *IFSOBJ when selecting an IFS object.",
-            "example" : "PFCONV",
-            "default" : ""
+            "description" : "IBM i object name, IFS object selector, or wildcard depending on the operation. For /add, pass the object name such as PFCONV or an IFS stream file name such as dashboard.js. For /process, /delete, and /change, use *ALL to select eligible entries or *IFSOBJ when selecting an IFS object. For a source-file member, objectCode identifies the source file.",
+            "example" : "PFCONV"
           },
           "objectLibrary" : {
             "maxLength" : 10,
@@ -399,6 +389,7 @@
             "$ref" : "#/components/schemas/extendedMessage"
           },
           "status" : {
+            "maxLength" : 5,
             "type" : "string",
             "description" : "The return status which can be *NORM or *TERM. In case of *TERM look at the messages for more information.",
             "example" : "*NORM",
@@ -517,13 +508,12 @@
             "maxLength" : 10,
             "type" : "string",
             "description" : "TD/OMS task number that contains or receives the selected object. Example: XT0497.",
-            "example" : "XT0497",
-            "default" : ""
+            "example" : "XT0497"
           },
           "objectCode" : {
             "maxLength" : 12,
             "type" : "string",
-            "description" : "IBM i object name, IFS object selector, or wildcard depending on the operation. For /add, pass the object name such as PFCONV or an IFS stream file name such as dashboard.js. For /process, /delete, and /change, use *ALL to select all eligible entries or *IFSOBJ when selecting an IFS object.",
+            "description" : "IBM i object name, IFS object selector, or wildcard depending on the operation. For example, use PFCONV for an IBM i object, *ALL to select eligible entries, or *IFSOBJ to select an IFS object. For a source-file member, objectCode identifies the source physical file.",
             "example" : "PFCONV",
             "default" : "*ALL",
             "enum" : [ "*ALL", "*IFSOBJ" ]
@@ -620,13 +610,12 @@
             "maxLength" : 10,
             "type" : "string",
             "description" : "TD/OMS task number that contains or receives the selected object. Example: XT0497.",
-            "example" : "XT0497",
-            "default" : ""
+            "example" : "XT0497"
           },
           "objectCode" : {
             "maxLength" : 12,
             "type" : "string",
-            "description" : "IBM i object name, IFS object selector, or wildcard depending on the operation. For /add, pass the object name such as PFCONV or an IFS stream file name such as dashboard.js. For /process, /delete, and /change, use *ALL to select all eligible entries or *IFSOBJ when selecting an IFS object.",
+            "description" : "IBM i object name, IFS object selector, or wildcard depending on the operation. For example, use PFCONV for an IBM i object, *ALL to select eligible entries, or *IFSOBJ to select an IFS object. For a source-file member, objectCode identifies the source physical file.",
             "example" : "PFCONV",
             "default" : "*ALL",
             "enum" : [ "*ALL", "*IFSOBJ" ]
@@ -682,7 +671,7 @@
           "objectCode" : {
             "maxLength" : 12,
             "type" : "string",
-            "description" : "IBM i object name, IFS object selector, or wildcard depending on the operation. For /add, pass the object name such as PFCONV or an IFS stream file name such as dashboard.js. For /process, /delete, and /change, use *ALL to select all eligible entries or *IFSOBJ when selecting an IFS object.",
+            "description" : "IBM i object name, IFS object selector, or wildcard depending on the operation. For example, use PFCONV for an IBM i object, *ALL to select eligible entries, or *IFSOBJ to select an IFS object. For a source-file member, objectCode identifies the source physical file.",
             "example" : "PFCONV",
             "default" : "*ALL",
             "enum" : [ "*ALL", "*IFSOBJ" ]
@@ -778,6 +767,7 @@
         }
       }
     },
+    "parameters" : { },
     "examples" : {
       "addConnectionList" : {
         "summary" : "Add an IBM i database file object to the current user's connection list.",
@@ -945,6 +935,7 @@
         }
       }
     },
+    "requestBodies" : { },
     "securitySchemes" : {
       "JWT" : {
         "type" : "http",
