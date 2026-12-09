@@ -1,8 +1,8 @@
 {
   "openapi" : "3.0.1",
   "info" : {
-    "title" : "Octo KanBan Provider",
-    "description" : "An API defining the KanBan provider that can feed Octo KanBan UI.",
+    "title" : "OMS Octo KanBan Provider Service",
+    "description" : "This API gives the Octo Kanban user interface data for boards, cards, comments, descriptions, and avatars. Sign in to get a JSON Web Token. Use this token for later requests.",
     "contact" : {
       "name" : "Remain B.V. (RemainSoftware.com)",
       "url" : "https://www.remainsoftware.com",
@@ -17,28 +17,29 @@
       "server" : "http://plato:45210/generator",
       "object" : "OMKBAN",
       "library" : "v150dev",
-      "srclibrary" : "v150dev"
+      "srclibrary" : "v150dev",
+      "file" : "OctoKanbanProviderService.json"
     }
   },
   "servers" : [ {
     "url" : "{protocol}://{host}:{port}/{library}/omkban",
-    "description" : "The server to contact the API on",
+    "description" : "A dynamic http host.",
     "variables" : {
       "host" : {
-        "description" : "The host of this API",
+        "description" : "The host name of the TD/OMS API server.",
         "default" : "plato"
       },
       "library" : {
-        "description" : "The library",
+        "description" : "The TD/OMS library.",
         "default" : "OMS"
       },
-      "{protocol}" : {
-        "description" : "Protocol",
+      "protocol" : {
+        "description" : "Protocol.",
         "enum" : [ "https", "http" ],
         "default" : "https"
       },
       "port" : {
-        "description" : "",
+        "description" : "The port that the API server listens on.",
         "default" : "45011"
       }
     }
@@ -47,31 +48,38 @@
     "JsonWebToken" : [ ]
   } ],
   "tags" : [ {
-    "name" : "Cards"
+    "name" : "Cards",
+    "description" : "Requests to get and manage Kanban cards, descriptions, and comments."
   }, {
-    "name" : "Boards"
+    "name" : "Boards",
+    "description" : "Requests to get Kanban boards."
   }, {
-    "name" : "Providers"
+    "name" : "Providers",
+    "description" : "Requests to get provider information."
   }, {
-    "name" : "Description"
+    "name" : "Description",
+    "description" : "Requests to get and update card descriptions."
   }, {
-    "name" : "Comments"
+    "name" : "Comments",
+    "description" : "Requests to get, add, update, and count card comments."
   }, {
-    "name" : "Authorization"
+    "name" : "Authorization",
+    "description" : "Requests and data used to sign in to the API."
   }, {
-    "name" : "Avatar"
+    "name" : "Avatar",
+    "description" : "Requests to get user avatar URLs."
   } ],
   "paths" : {
     "/provider/boards/cards/move" : {
-      "summary" : "A path for moving cards between columns",
-      "description" : "A path that handle cards moving/transfer between columns",
+      "summary" : "Move a card between columns",
+      "description" : "Moves a card from its current column to a target column on a board.",
       "post" : {
         "tags" : [ "Cards" ],
         "summary" : "Move a Kanban card to another column",
-        "description" : "Move a Kanban card to from one to another column",
+        "description" : "Moves a Kanban card from its current column to a target column on a board.",
         "operationId" : "MoveCard",
         "requestBody" : {
-          "description" : "Move a Kanban card to another column",
+          "description" : "The board ID, card ID, current column ID, and target column ID.",
           "content" : {
             "application/json" : {
               "schema" : {
@@ -94,7 +102,7 @@
         },
         "responses" : {
           "200" : {
-            "description" : "OK",
+            "description" : "The result of the move. It shows if the move worked and gives the updated card.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -120,16 +128,16 @@
       }
     },
     "/provider" : {
-      "summary" : "Octo Kanban providers path",
-      "description" : "A path that handle  Octo Kanban providers",
+      "summary" : "Get provider information",
+      "description" : "Returns the name, ID, and creator name of this Kanban provider.",
       "get" : {
         "tags" : [ "Providers" ],
         "summary" : "Get the Kanban provider",
-        "description" : "Get the Kanban provider available at this path",
+        "description" : "Returns the name, ID, and creator name of this Kanban provider.",
         "operationId" : "GetProvider",
         "responses" : {
           "200" : {
-            "description" : "OK",
+            "description" : "The name, ID, and creator name of the Kanban provider.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -155,15 +163,15 @@
       }
     },
     "/provider/boards/cards" : {
-      "summary" : "Path  to handle cards",
-      "description" : "Path  to handle cards",
+      "summary" : "Create a card (prototype)",
+      "description" : "This is a prototype request to create a Kanban card. Do not use it in a client.",
       "post" : {
         "tags" : [ "Cards" ],
         "summary" : "Create a Kanban card. Prototype: Do not implement.",
-        "description" : "Create a new Kanban card with the incoming data",
+        "description" : "This prototype request creates a card from the given data. Contact the API provider before you use it in a client.",
         "operationId" : "CreateCard",
         "requestBody" : {
-          "description" : "Create a new Kanban card. (Prototype)",
+          "description" : "Data for a new Kanban card. This is a prototype request.",
           "content" : {
             "application/json" : {
               "schema" : {
@@ -172,7 +180,7 @@
               "examples" : {
                 "provider/boards/cards/1" : {
                   "summary" : "Create a Card",
-                  "description" : "Card creation is a prototype path. Contact us if you want to implement this.",
+                  "description" : "This is a prototype request. Contact the API provider before you use it.",
                   "value" : "Card creation is a prototype path. Contact us if you want to implement this."
                 }
               }
@@ -182,7 +190,7 @@
         },
         "responses" : {
           "200" : {
-            "description" : "OK",
+            "description" : "The new card.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -202,24 +210,25 @@
       }
     },
     "/provider/boards/{board_id}/cards" : {
-      "summary" : "Get cards  by board id",
-      "description" : "Get cards of the board by its given id",
+      "summary" : "List cards on a board",
+      "description" : "Returns the cards on a Kanban board.",
       "get" : {
         "tags" : [ "Cards" ],
         "summary" : "Get cards by board id",
-        "description" : "Get all cards of a board given its id",
+        "description" : "Returns the cards on the board with the given ID.",
         "operationId" : "GetCardsByBoardId",
         "parameters" : [ {
           "$ref" : "#/components/parameters/board_id"
         } ],
         "responses" : {
           "200" : {
-            "description" : "OK",
+            "description" : "The cards on the given board.",
             "content" : {
               "application/json" : {
                 "schema" : {
                   "maxItems" : 500,
                   "type" : "array",
+                  "description" : "The cards on the given board.",
                   "items" : {
                     "$ref" : "#/components/schemas/Card"
                   }
@@ -244,12 +253,12 @@
       }
     },
     "/provider/boards/{board_id}/cards/{card_id}/delete" : {
-      "summary" : "A path that handle cards deletion by id",
-      "description" : "A path that handle deletion of board cards by id",
+      "summary" : "Delete a card",
+      "description" : "Deletes a card from a board.",
       "delete" : {
         "tags" : [ "Cards" ],
         "summary" : "Delete card with the given id from the board with the given id",
-        "description" : "Delete card with the given id from the board with the given id",
+        "description" : "Deletes the card with the given `card_id` from the board with the given `board_id`.",
         "operationId" : "DeleteCard",
         "parameters" : [ {
           "$ref" : "#/components/parameters/board_id"
@@ -258,7 +267,7 @@
         } ],
         "responses" : {
           "200" : {
-            "description" : "OK",
+            "description" : "The result of the delete request.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -289,16 +298,16 @@
       } ]
     },
     "/provider/boards/{board_id}/cards/{card_id}/description" : {
-      "summary" : "Get the description of the given card",
-      "description" : "Get the description of the given card id and board id",
+      "summary" : "Manage a card description",
+      "description" : "Gets, adds, or updates a card description.",
       "get" : {
         "tags" : [ "Cards", "Description" ],
         "summary" : "Get the description of the given card",
-        "description" : "Get the description of the board id and card id's",
+        "description" : "Returns the description of the given card.",
         "operationId" : "GetCardDescription",
         "responses" : {
           "200" : {
-            "description" : "OK",
+            "description" : "The description of the card.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -319,11 +328,11 @@
       "put" : {
         "tags" : [ "Cards", "Description" ],
         "summary" : "Update card description",
-        "description" : "Update a card description given its id",
+        "description" : "Updates the description of the given card.",
         "operationId" : "UpdateCardDescription",
         "responses" : {
           "200" : {
-            "description" : "OK",
+            "description" : "The result of the update request.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -344,10 +353,10 @@
       "post" : {
         "tags" : [ "Cards", "Description" ],
         "summary" : "Add a new description to a card",
-        "description" : "Add a new description to a card given its id",
+        "description" : "Adds a description to the given card.",
         "operationId" : "CreateCardDescription",
         "requestBody" : {
-          "description" : "Add a new description to a card given its id",
+          "description" : "The text to add as the card description.",
           "content" : {
             "application/json" : {
               "schema" : {
@@ -359,7 +368,7 @@
         },
         "responses" : {
           "200" : {
-            "description" : "OK",
+            "description" : "A message about the request.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -384,12 +393,12 @@
       } ]
     },
     "/provider/boards/{board_id}/cards/{card_id}/comments" : {
-      "summary" : "Commens path",
-      "description" : "A path to handle a Kanban boards comments",
+      "summary" : "Manage card comments",
+      "description" : "Gets, adds, and updates comments on cards.",
       "get" : {
         "tags" : [ "Cards", "Comments" ],
         "summary" : "Get card comments",
-        "description" : "Get comments of the card with the given board and cards ids",
+        "description" : "Returns comments for the given card. This includes replies.",
         "operationId" : "GetCardComments",
         "parameters" : [ {
           "$ref" : "#/components/parameters/board_id"
@@ -398,12 +407,12 @@
         } ],
         "responses" : {
           "200" : {
-            "description" : "OK",
+            "description" : "The comments on the given card.",
             "content" : {
               "application/json" : {
                 "schema" : {
                   "type" : "array",
-                  "description" : "A list of a card comments. A comment may have a subcomment",
+                  "description" : "The comments on the card. A comment can have replies.",
                   "items" : {
                     "$ref" : "#/components/schemas/Comment"
                   }
@@ -423,11 +432,11 @@
       "put" : {
         "tags" : [ "Cards", "Comments" ],
         "summary" : "Update card comment",
-        "description" : "Update a card comments given card and comments  id",
+        "description" : "Updates a comment on the given card.",
         "operationId" : "UpdateCardComment",
         "responses" : {
           "200" : {
-            "description" : "OK",
+            "description" : "The updated comment.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -448,11 +457,11 @@
       "post" : {
         "tags" : [ "Cards", "Comments" ],
         "summary" : "Add new comment to a card",
-        "description" : "Add new comment to a card given its id",
+        "description" : "Adds a comment to the given card.",
         "operationId" : "CreateCardComment",
         "responses" : {
           "200" : {
-            "description" : "OK",
+            "description" : "The new comment.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -477,15 +486,15 @@
       } ]
     },
     "/provider/signin" : {
-      "summary" : "Signin",
-      "description" : "Path to intially sign to get the Json Web Token to used for other requests",
+      "summary" : "Sign in",
+      "description" : "Checks a user's sign-in data and returns a JSON Web Token. Use the token to authorize later API requests.",
       "post" : {
         "tags" : [ "Authorization" ],
         "summary" : "Sign in to request  JWT",
-        "description" : "Only used to initially sign in to get the JWT token which will be  subsequently used for all other requests",
+        "description" : "Checks the given sign-in data and returns a JSON Web Token for later requests.",
         "operationId" : "Signin",
         "requestBody" : {
-          "description" : "Sign in to request a Json web token to be used for other subsequent requests",
+          "description" : "The user name and password used to get a JSON Web Token.",
           "content" : {
             "application/json" : {
               "schema" : {
@@ -497,7 +506,7 @@
         },
         "responses" : {
           "200" : {
-            "description" : "OK",
+            "description" : "The JSON Web Token to use for later requests.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -526,16 +535,16 @@
       }
     },
     "/provider/boards/{board_id}/cards/{card_id}/comments/count" : {
-      "summary" : "Count card comments",
-      "description" : "Count the comments of the card with the given board card ids",
+      "summary" : "Count comments on a card",
+      "description" : "Returns the number of comments on a card.",
       "get" : {
         "tags" : [ "Cards", "Comments" ],
         "summary" : "Get card comments count",
-        "description" : "Get the count of the comments of the card with the given board and card ids",
+        "description" : "Returns the number of comments on the given card.",
         "operationId" : "GetCardCommentsCount",
         "responses" : {
           "200" : {
-            "description" : "OK",
+            "description" : "The number of comments on the given card.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -560,16 +569,16 @@
       } ]
     },
     "/provider/boards/{board_id}/cards/{card_id}/attachments/count" : {
-      "summary" : "Count card attachments",
-      "description" : "Count the attachments of the card with the given board card ids",
+      "summary" : "Count attachments on a card",
+      "description" : "Returns the number of attachments on a card.",
       "get" : {
         "tags" : [ "Cards", "Attachments" ],
         "summary" : "Get card attachments count",
-        "description" : "Get the count of the attachments of the card with the given board and card ids",
+        "description" : "Returns the number of attachments on the given card.",
         "operationId" : "GetCardAttachmentsCount",
         "responses" : {
           "200" : {
-            "description" : "OK",
+            "description" : "The number of attachments on the given card.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -594,29 +603,29 @@
       } ]
     },
     "/provider/avatars/{user_id}" : {
-      "summary" : "Path for avatars handling",
-      "description" : "Path to request a user avatar from.",
+      "summary" : "Get a user avatar",
+      "description" : "Returns the avatar URL for a user.",
       "get" : {
         "tags" : [ "Avatar" ],
         "summary" : "Get user avatar",
-        "description" : "Get a user avatar given the user id",
+        "description" : "Returns the avatar URL for the user with the given ID.",
         "operationId" : "GetUserAvatar",
         "parameters" : [ {
           "name" : "user_id",
           "in" : "path",
-          "description" : "The user id",
+          "description" : "The ID of the user whose avatar you want.",
           "required" : true,
           "style" : "simple",
           "explode" : false,
           "schema" : {
             "type" : "string",
-            "description" : "The id of the user whose avatar to be fetched",
+            "description" : "The ID of the user whose avatar URL you want.",
             "example" : "alice"
           }
         } ],
         "responses" : {
           "200" : {
-            "description" : "OK",
+            "description" : "The user's avatar URL.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -636,21 +645,22 @@
       }
     },
     "/provider/boards" : {
-      "summary" : "A path that handle all boards",
-      "description" : "A path that handle all available Kanban boards",
+      "summary" : "List boards",
+      "description" : "Returns all Kanban boards from this provider.",
       "get" : {
         "tags" : [ "Boards" ],
         "summary" : "Get all boards",
-        "description" : "Get all available Kanban boards",
+        "description" : "Returns all Kanban boards from this provider.",
         "operationId" : "GetAllKanBanBoards",
         "responses" : {
           "200" : {
-            "description" : "OK",
+            "description" : "All Kanban boards from this provider.",
             "content" : {
               "application/json" : {
                 "schema" : {
                   "maxItems" : 250,
                   "type" : "array",
+                  "description" : "All Kanban boards from this provider.",
                   "items" : {
                     "$ref" : "#/components/schemas/Board"
                   }
@@ -683,30 +693,30 @@
         "properties" : {
           "board_id" : {
             "type" : "string",
-            "description" : "The id of the board",
+            "description" : "The ID of the board that has the card.",
             "nullable" : false,
             "example" : "MileStone1"
           },
           "card_id" : {
             "type" : "string",
-            "description" : "The id of the card to move",
+            "description" : "The ID of the card to move.",
             "nullable" : false,
             "example" : "T0001"
           },
           "current_column_id" : {
             "type" : "string",
-            "description" : "The id of the current column containing the card",
+            "description" : "The ID of the column that has the card now.",
             "nullable" : false,
             "example" : "ToDo"
           },
           "target_column_id" : {
             "type" : "string",
-            "description" : "The id of the target column to move the card to.",
+            "description" : "The ID of the column to move the card to.",
             "nullable" : false,
             "example" : "Working"
           }
         },
-        "description" : "Contains request data for a card move from one column to another"
+        "description" : "Data needed to move a card to another column."
       },
       "CardMoveResponse" : {
         "required" : [ "is_success", "msg", "updated_card" ],
@@ -714,13 +724,13 @@
         "properties" : {
           "msg" : {
             "type" : "string",
-            "description" : "The response message",
+            "description" : "A message about the move.",
             "readOnly" : true,
             "example" : "Card was moved"
           },
           "is_success" : {
             "type" : "boolean",
-            "description" : "Wether the move request was successful",
+            "description" : "Shows if the move worked.",
             "nullable" : false,
             "readOnly" : true,
             "example" : true
@@ -729,7 +739,7 @@
             "$ref" : "#/components/schemas/Card"
           }
         },
-        "description" : "Contains response data of a card move  request"
+        "description" : "The result of a card move. It has a message, a success value, and the updated card."
       },
       "Card" : {
         "required" : [ "assignee_id", "assignee_name", "attachments_count", "cardboard_id", "column_id", "column_name", "comments_count", "creation_date", "creator_id", "creator_name", "id", "title" ],
@@ -737,125 +747,125 @@
         "properties" : {
           "severity" : {
             "type" : "string",
-            "description" : "The severity of this Kanban card",
+            "description" : "The severity of the Kanban card.",
             "example" : "high"
           },
           "workflow_name" : {
             "type" : "string",
-            "description" : "The name of the workflow this Kanban card belongs to.",
+            "description" : "The name of the workflow that has this card.",
             "example" : "Workflow 1"
           },
           "column_name" : {
             "type" : "string",
-            "description" : "The name of the column this Kanban card belongs to.",
+            "description" : "The name of the column that has this card.",
             "nullable" : false,
             "example" : "todoColumn"
           },
           "title" : {
             "maxLength" : 100,
             "type" : "string",
-            "description" : "The  Kanban card title",
+            "description" : "The title of the Kanban card.",
             "nullable" : false,
             "example" : "T0001 Walk the dog"
           },
           "assignee_name" : {
             "type" : "string",
-            "description" : "The name of the user this Kanban card is assigned to.",
+            "description" : "The name of the user assigned to this card.",
             "example" : "Bob"
           },
           "column_id" : {
             "type" : "string",
-            "description" : "The id of the Kanban column this card belongs to.",
+            "description" : "The ID of the column that has this card.",
             "nullable" : false,
             "example" : "todoColumn"
           },
           "app_name" : {
             "type" : "string",
-            "description" : "The name of the application this Kanban card belongs to.",
+            "description" : "The name of the application for this card.",
             "example" : "Demo"
           },
           "creator_id" : {
             "type" : "string",
-            "description" : "The id of the creator of this Kanban card.",
+            "description" : "The ID of the user who created this card.",
             "nullable" : false,
             "example" : "Alice"
           },
           "creator_name" : {
             "type" : "string",
-            "description" : "The name of the creator of this Kanban card in mills.",
+            "description" : "The name of the user who created this card.",
             "example" : "Alice DeVries"
           },
           "id" : {
             "type" : "string",
-            "description" : "The Kanban card id",
+            "description" : "The ID of this card.",
             "nullable" : false,
             "example" : "fde522ef"
           },
           "status" : {
             "type" : "string",
-            "description" : "The status of this Kanban card",
+            "description" : "The current status of this card.",
             "example" : "*BACKLOG"
           },
           "assignee_id" : {
             "type" : "string",
-            "description" : "The id of the user this Kanban card is assigned to.",
+            "description" : "The ID of the user assigned to this card.",
             "example" : "Alice"
           },
           "title_url" : {
             "maxLength" : 250,
             "type" : "string",
-            "description" : "An optional URL linking the card title",
+            "description" : "An optional URL for the card title.",
             "example" : "https://helpdesk.remainsoftware.com/gravity/wm/?viewitem=MD8AaYH1RDCzxPhruHo-4w"
           },
           "cardboard_id" : {
             "type" : "string",
-            "description" : "The name of the board this Kanban card belongs to.",
+            "description" : "The ID of the board that has this card.",
             "nullable" : false,
             "example" : "Milestone1"
           },
           "priority" : {
             "type" : "string",
-            "description" : "The Kanban card priority",
+            "description" : "The priority of this card.",
             "example" : "low"
           },
           "commentCount" : {
             "type" : "integer",
-            "description" : "The count of comments belonging to this card.\r\nReturn the value -1 in the response to instruct Octo to fetch this count using a separate call to \"/provider/boards/{board_id}/cards/{card_id}/comments/count\" as described in the paths section. ",
+            "description" : "The number of comments on this card. If the value is -1, Octo gets the count from `/provider/boards/{board_id}/cards/{card_id}/comments/count`.",
             "example" : 12
           },
           "attachmentCount" : {
             "type" : "integer",
-            "description" : "The count of attachments belonging to this card. \r\nReturn  the value -1 in the response to instruct Octo to fetch this count using a separate requet call to \"/provider/boards/{board_id}/cards/{card_id}/attachments/count\" as described in the paths section.",
+            "description" : "The number of attachments on this card. If the value is -1, Octo gets the count from `/provider/boards/{board_id}/cards/{card_id}/attachments/count`.",
             "example" : 4
           },
           "link" : {
             "type" : "string",
-            "description" : "The weblink of the card",
+            "description" : "The URL for this card.",
             "format" : "uri",
             "example" : "https://helpdesk.remainsoftware.com/gravity/wm/?viewitem=MD8AaYH1RDCzxPhruHo-4w"
           },
           "creation_date" : {
             "type" : "string",
-            "description" : "The creation date of of this Kanban card.",
+            "description" : "The date and time when this card was created.",
             "format" : "date-time"
           },
           "update_date" : {
             "type" : "string",
-            "description" : "The update date of of this Kanban card in mills.",
+            "description" : "The date and time when this card was last updated.",
             "format" : "date-time"
           },
           "creator_avatar_url" : {
             "type" : "string",
-            "description" : "An optional URL of this card creator avatar. Omit this property or return null in the response to instruct Octo to generate a letter-based avatar.\r\nReturn the string value \"-1\" in the response to instruct Octo to fetch this avatar URL using a separate call to \"/provider/avatars/{user_id}\" as described in the paths section.",
+            "description" : "The URL of the card creator's avatar. Omit this value or return null to have Octo make a letter avatar. Return `-1` to have Octo get the URL from `/provider/avatars/{user_id}`.",
             "example" : "https://gravatar.com/avatar/b7e7954de66"
           },
           "assignee_avatar_url" : {
             "type" : "string",
-            "description" : "An optional URL of this card asignee avatar. Omit this property or return null in the response to instruct Octo to generate a letter-based avatar.\r\nReturn the string value \"-1\" in the response to instruct Octo to fetch this avatar URL using a separate call to \"/provider/avatars/{user_id}\" as described in the paths section.",
+            "description" : "The URL of the assignee's avatar. Omit this value or return null to have Octo make a letter avatar. Return `-1` to have Octo get the URL from `/provider/avatars/{user_id}`.",
             "example" : "https://gravatar.com/avatar/b7e7954de66"
           }
         },
-        "description" : "A KanBan board card model"
+        "description" : "A Kanban card with its board, column, assignee, status, and other data."
       },
       "Board" : {
         "required" : [ "cardboard_id", "columns_names", "name", "provider_id" ],
@@ -863,20 +873,20 @@
         "properties" : {
           "name" : {
             "type" : "string",
-            "description" : "The name of the Kanban board",
+            "description" : "The name of the Kanban board.",
             "nullable" : false,
             "example" : "BackLog",
             "default" : ""
           },
           "provider_id" : {
             "type" : "string",
-            "description" : "The id of the provider of this Kanban board",
+            "description" : "The ID of the provider for this board.",
             "nullable" : false,
             "example" : "TD/OMS Kanban Provider"
           },
           "cardboard_id" : {
             "type" : "string",
-            "description" : "The id of the Kanban board",
+            "description" : "The ID of this Kanban board.",
             "nullable" : false,
             "example" : "Milestone1",
             "default" : ""
@@ -884,17 +894,18 @@
           "columns" : {
             "maxItems" : 50,
             "type" : "array",
+            "description" : "The columns on this board.",
             "items" : {
               "$ref" : "#/components/schemas/Column"
             }
           },
           "title" : {
             "type" : "string",
-            "description" : "The description of this Kanban board",
+            "description" : "An optional title or description of this board.",
             "example" : "Board for Milestone1"
           }
         },
-        "description" : "A KanBan board model"
+        "description" : "A Kanban board and its columns."
       },
       "Provider" : {
         "required" : [ "creator_name", "id", "name" ],
@@ -903,25 +914,25 @@
           "name" : {
             "minLength" : 2,
             "type" : "string",
-            "description" : "The name of the KanBan provider to be displayed by  Octo",
+            "description" : "The provider name that Octo shows.",
             "nullable" : false,
             "readOnly" : true,
             "example" : "My Kanban Provider"
           },
           "creator_name" : {
             "type" : "string",
-            "description" : "The name of the person who created the KanBan boards provider",
+            "description" : "The name of the person or organization that made this provider.",
             "nullable" : false,
             "example" : "ACME Inc."
           },
           "id" : {
             "type" : "string",
-            "description" : "The ID of the KanBan boards provider",
+            "description" : "The ID of this Kanban provider.",
             "nullable" : false,
             "example" : "aaea4422ff"
           }
         },
-        "description" : "A model containing the main info about an Octo KanBan provider service."
+        "description" : "The name, ID, and creator name of an Octo Kanban provider."
       },
       "DeletionResult" : {
         "required" : [ "deletedCount", "n", "ok" ],
@@ -929,28 +940,28 @@
         "properties" : {
           "deletedCount" : {
             "type" : "integer",
-            "description" : "It denotes how many documents were deleted.",
+            "description" : "The number of records that the request deleted.",
             "nullable" : true,
             "readOnly" : true,
             "example" : 12
           },
           "ok" : {
             "type" : "integer",
-            "description" : "It denotes whether the  deletion operation was successful. 1= success. 0=failure.",
+            "description" : "The result of the delete request. `1` means success. `0` means failure.",
             "nullable" : false,
             "readOnly" : true,
             "example" : 1
           },
           "n" : {
             "type" : "integer",
-            "description" : "It denotes how many documents were matched.",
+            "description" : "The number of records that matched the delete request.",
             "nullable" : false,
             "readOnly" : true,
             "example" : 12
           }
         },
         "additionalProperties" : false,
-        "description" : "A result of a deletion request",
+        "description" : "The result of a delete request. It gives the status and record counts.",
         "example" : {
           "deletedCount" : 0,
           "ok" : 6,
@@ -962,12 +973,12 @@
         "properties" : {
           "err_msg" : {
             "type" : "string",
-            "description" : "The error message",
+            "description" : "The error message.",
             "default" : "Unauthorized or expired token. Please login again..."
           }
         },
         "additionalProperties" : false,
-        "description" : "The error response",
+        "description" : "An error response with an error message.",
         "example" : "PUR0004: Something unexpected happened."
       },
       "Column" : {
@@ -976,22 +987,22 @@
         "properties" : {
           "title" : {
             "type" : "string",
-            "description" : "The column header title",
+            "description" : "The title in the column header.",
             "example" : "Things to do",
             "default" : ""
           },
           "description" : {
             "type" : "string",
-            "description" : "The column description",
+            "description" : "An optional note about the column.",
             "example" : "Open Items"
           },
           "column_id" : {
             "type" : "string",
-            "description" : "The column id",
+            "description" : "The ID of the column.",
             "example" : "todoColumn"
           }
         },
-        "description" : "A Kanban board column"
+        "description" : "A column on a Kanban board."
       },
       "Description" : {
         "required" : [ "description" ],
@@ -999,11 +1010,11 @@
         "properties" : {
           "description" : {
             "type" : "string",
-            "description" : "The description",
+            "description" : "The text of the card description.",
             "example" : "Walk the dog"
           }
         },
-        "description" : "An  entity description"
+        "description" : "The text of a card description."
       },
       "Comment" : {
         "required" : [ "creation_date", "creator_name", "id", "title" ],
@@ -1011,61 +1022,61 @@
         "properties" : {
           "creator_name" : {
             "type" : "string",
-            "description" : "The user who created this comment",
+            "description" : "The name of the user who wrote this comment.",
             "nullable" : false,
             "example" : "Alice"
           },
           "creation_date" : {
             "type" : "integer",
-            "description" : "The comment creation date",
+            "description" : "The time when the user created this comment. The value is an integer timestamp.",
             "format" : "int64"
           },
           "title" : {
             "type" : "string",
-            "description" : "The comment title",
+            "description" : "The comment title.",
             "nullable" : false,
             "example" : "Walk the dog"
           },
           "content" : {
             "type" : "string",
-            "description" : "The comment content (the comment itself)",
+            "description" : "The comment text.",
             "example" : "Walk the dog before work."
           },
           "id" : {
             "type" : "string",
-            "description" : "The comment id",
+            "description" : "The ID of this comment.",
             "nullable" : false,
             "example" : "ffea33ae"
           },
           "update_date" : {
             "type" : "integer",
-            "description" : "The comment update date",
+            "description" : "The time when the user last updated this comment. The value is an integer timestamp.",
             "format" : "int64"
           },
           "creator_id" : {
             "type" : "string",
-            "description" : "The id of the comment creator",
+            "description" : "The ID of the user who wrote this comment.",
             "example" : "Bob"
           },
           "card_id" : {
             "type" : "string",
-            "description" : "The id of the card the comments belong to.",
+            "description" : "The ID of the card for this comment.",
             "example" : "T0001"
           },
           "board_id" : {
             "type" : "string",
-            "description" : "The id of the board this comment belongs to",
+            "description" : "The ID of the board for this comment.",
             "example" : "Milestone1"
           },
           "sub_comments" : {
             "type" : "array",
-            "description" : "A list of sub comments",
+            "description" : "Replies to this comment.",
             "items" : {
               "$ref" : "#/components/schemas/Comment"
             }
           }
         },
-        "description" : "A comment"
+        "description" : "A comment on a Kanban card. A comment can have replies."
       },
       "UpdateResult" : {
         "required" : [ "matchedCount", "modifiedCount" ],
@@ -1073,21 +1084,21 @@
         "properties" : {
           "modifiedCount" : {
             "type" : "string",
-            "description" : "It represents the number of entities modified by an update request",
+            "description" : "The number of records that the request changed.",
             "nullable" : false,
             "readOnly" : true,
             "example" : "4"
           },
           "matchedCount" : {
             "type" : "string",
-            "description" : "It represents the number of entities matched by an update request",
+            "description" : "The number of records that matched the update request.",
             "nullable" : false,
             "readOnly" : true,
             "example" : "4"
           }
         },
         "additionalProperties" : false,
-        "description" : "A representation of an update request",
+        "description" : "The number of records that matched and changed in an update request.",
         "nullable" : false,
         "readOnly" : true
       },
@@ -1097,13 +1108,13 @@
         "properties" : {
           "msg" : {
             "type" : "string",
-            "description" : "The message content of this message object",
+            "description" : "The message returned with the request.",
             "nullable" : false,
             "readOnly" : true,
             "example" : "All is good that ends good,"
           }
         },
-        "description" : "A message schema for extra info for an OK response."
+        "description" : "A message returned with a successful response."
       },
       "JWT" : {
         "type" : "object",
@@ -1111,13 +1122,13 @@
           "token" : {
             "maxLength" : 2048,
             "type" : "string",
-            "description" : "The Json web token to be used to authorize requests"
+            "description" : "The JSON Web Token to use to authorize later requests."
           }
         },
-        "description" : "The Json web token to be used to authorize requests",
+        "description" : "The token returned when sign-in succeeds.",
         "example" : "ffea556e-3412...",
         "externalDocs" : {
-          "description" : "JSON web tokens site",
+          "description" : "Information about JSON Web Tokens.",
           "url" : "https://jwt.io"
         }
       },
@@ -1128,6 +1139,7 @@
           "password" : {
             "minLength" : 3,
             "type" : "string",
+            "description" : "The user's password.",
             "nullable" : false,
             "writeOnly" : true,
             "example" : "$ecret"
@@ -1135,13 +1147,13 @@
           "email_or_username" : {
             "minLength" : 1,
             "type" : "string",
-            "description" : "Sign in with email or username",
+            "description" : "The user's email address or user name.",
             "nullable" : false,
             "writeOnly" : true,
             "example" : "Alice"
           }
         },
-        "description" : "Object sent to sign in to the Octo server"
+        "description" : "The user name and password to sign in to the Octo server."
       },
       "CountResult" : {
         "required" : [ "count" ],
@@ -1149,14 +1161,14 @@
         "properties" : {
           "count" : {
             "type" : "integer",
-            "description" : "A count",
+            "description" : "The number of items.",
             "format" : "int32",
             "nullable" : false,
             "readOnly" : true,
             "example" : 22
           }
         },
-        "description" : "A result of count request"
+        "description" : "The result of a count request."
       },
       "Avatar" : {
         "required" : [ "url" ],
@@ -1164,17 +1176,17 @@
         "properties" : {
           "url" : {
             "type" : "string",
-            "description" : "The user public avatar URL",
+            "description" : "The public URL of the user's avatar.",
             "example" : "https://gravatar.com/avatar/b7e7954de66"
           }
         },
-        "description" : "It contains a user avatar info",
+        "description" : "The public avatar URL for a user.",
         "example" : "https://gravatar.com/avatar/b7e7954de66"
       }
     },
     "responses" : {
       "401" : {
-        "description" : "Unauthorized",
+        "description" : "The request failed because the user did not sign in or the token is not valid.",
         "content" : {
           "application/json" : {
             "schema" : {
@@ -1184,7 +1196,7 @@
         }
       },
       "422" : {
-        "description" : "Unprocessable Entity",
+        "description" : "The request failed because one or more values are not valid.",
         "content" : {
           "application/json" : {
             "schema" : {
@@ -1198,7 +1210,7 @@
       "card_id" : {
         "name" : "card_id",
         "in" : "path",
-        "description" : "The Kanban card id",
+        "description" : "The ID of the Kanban card in the request path.",
         "required" : true,
         "style" : "simple",
         "explode" : false,
@@ -1209,7 +1221,7 @@
       "board_id" : {
         "name" : "board_id",
         "in" : "path",
-        "description" : "The Kanban board id",
+        "description" : "The ID of the Kanban board in the request path.",
         "required" : true,
         "style" : "simple",
         "explode" : false,
@@ -1222,11 +1234,12 @@
     "securitySchemes" : {
       "Basic" : {
         "type" : "http",
-        "description" : "Only used to initially sign in to get the JWT token which will be  subsequently used for all other requests",
+        "description" : "Use HTTP Basic authentication only to sign in and get a JSON Web Token. Use the token for later requests.",
         "scheme" : "basic"
       },
       "JsonWebToken" : {
         "type" : "http",
+        "description" : "A JSON Web Token returned when sign-in succeeds.",
         "scheme" : "bearer",
         "bearerFormat" : "JWT"
       }
