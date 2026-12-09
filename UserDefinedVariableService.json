@@ -1,8 +1,8 @@
 {
   "openapi" : "3.0.1",
   "info" : {
-    "title" : "User Defined Variable API.",
-    "description" : "The User Defined Variable API allows you to perform all allowed actions on a user defined variable. With this API the characteristics of an User defined substitution variable are maintained. These variables can be used in action definitions.",
+    "title" : "OMS User Defined Variable Service",
+    "description" : "Maintain TD/OMS user defined substitution variables.\r\n\r\nA user defined substitution variable is a keyword that can be used in action definitions. When the action is executed, TD/OMS replaces the variable with its defined substitution value. TD/OMS automatically prefixes the keyword with `&UDV`, so a variable created with keyword `VAR1` is referenced in an action definition as `&UDVVAR1`.\r\n\r\nUse this service to add, change, or delete user defined substitution variables. A variable is identified by the combination of `keyword`, `applicationCode`, and `environmentCode`; the application and environment codes may be left blank.\r\n\r\nAll operations:\r\n\r\n- require a valid JWT bearer token;\r\n- accept an optional `processingOptions` object, so a request can be validated without updating the database by setting `updateDB` to `0`;\r\n- return a `status` of `*NORM` on success, or `*TERM` together with one or more error messages on failure.",
     "termsOfService" : "",
     "contact" : {
       "name" : "Remain Software",
@@ -19,15 +19,15 @@
       "object" : "OMQRUV",
       "library" : "V17T0018",
       "srclibrary" : "V17T0018S",
-      "file" : "UserDefinedVariable.json"
+      "file" : "UserDefinedVariableService.json"
     }
   },
   "servers" : [ {
     "url" : "{protocol}://{host}:{port}/{library}/OMQRUV",
-    "description" : "A dynamic https host",
+    "description" : "A dynamic https host.",
     "variables" : {
       "host" : {
-        "description" : "The host serving the API",
+        "description" : "The host serving the API.",
         "default" : "plato.remainsoftware.com"
       },
       "library" : {
@@ -40,7 +40,7 @@
         "enum" : [ "https", "http" ]
       },
       "port" : {
-        "description" : "The port to which server is listening.",
+        "description" : "Port on which the server is listening.",
         "default" : "45011"
       }
     }
@@ -50,14 +50,14 @@
   } ],
   "paths" : {
     "/add" : {
-      "summary" : "Add user defined variables",
-      "description" : "Add user defined variables",
+      "summary" : "Add a user defined substitution variable",
+      "description" : "Creates a new user defined substitution variable for the specified keyword, application code, and environment code.",
       "post" : {
-        "summary" : "Add user Defined Variable API.",
-        "description" : "Add user defined variable.",
+        "summary" : "Add a user defined substitution variable",
+        "description" : "Creates a new user defined substitution variable with the supplied keyword, application code, environment code, and substitution value.\r\n\r\nTD/OMS prefixes the keyword with `&UDV`. The combination of keyword, application code, and environment code must not already exist.\r\n\r\nSet `processingOptions.updateDB` to `0` to validate the request without creating the variable.",
         "operationId" : "add",
         "requestBody" : {
-          "description" : "Use this input to add the User defined variable",
+          "description" : "Request payload for adding a user defined substitution variable. `requestData.keyword` is required.",
           "content" : {
             "application/json" : {
               "schema" : {
@@ -69,7 +69,7 @@
         },
         "responses" : {
           "401" : {
-            "description" : "Not authorized",
+            "description" : "Authentication failed or the bearer token is missing, invalid, or expired. Sign in again to obtain a new JWT.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -85,7 +85,7 @@
             }
           },
           "200" : {
-            "description" : "OK",
+            "description" : "User defined substitution variable added successfully. `responseData` contains the variable as stored when `processingOptions.updateBuffer` is `1`.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -93,7 +93,7 @@
                 },
                 "examples" : {
                   "addResponse200" : {
-                    "summary" : "Response to a successful API call.",
+                    "summary" : "Variable added successfully.",
                     "value" : {
                       "status" : "*NORM",
                       "extendedMessage" : {
@@ -117,7 +117,7 @@
             }
           },
           "400" : {
-            "description" : "Something went wrong",
+            "description" : "The request was invalid or the user defined substitution variable could not be added. The response contains `status` `*TERM` and one or more error messages; `field` identifies the input field in error, if any.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -143,14 +143,14 @@
       }
     },
     "/change" : {
-      "summary" : "Change user defined variables",
-      "description" : "User Defined variables can be changed by using this path",
+      "summary" : "Change a user defined substitution variable",
+      "description" : "Updates an existing user defined substitution variable identified by its keyword, application code, and environment code.",
       "post" : {
-        "summary" : "Change user defined variables",
-        "description" : "Change user defined variables",
+        "summary" : "Change a user defined substitution variable",
+        "description" : "Updates the substitution value of an existing user defined substitution variable.\r\n\r\nThe variable to change is identified by the combination of `keyword`, `applicationCode`, and `environmentCode`, which must match an existing variable.\r\n\r\nSet `processingOptions.updateDB` to `0` to validate the request without changing the variable.",
         "operationId" : "/change",
         "requestBody" : {
-          "description" : "Use this input to change user defined variables",
+          "description" : "Request payload for changing a user defined substitution variable. `requestData.keyword` is required.",
           "content" : {
             "application/json" : {
               "schema" : {
@@ -162,7 +162,7 @@
         },
         "responses" : {
           "401" : {
-            "description" : "Not Authorized",
+            "description" : "Authentication failed or the bearer token is missing, invalid, or expired. Sign in again to obtain a new JWT.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -178,7 +178,7 @@
             }
           },
           "200" : {
-            "description" : "OK",
+            "description" : "User defined substitution variable changed successfully. `responseData` contains the variable as stored when `processingOptions.updateBuffer` is `1`.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -186,7 +186,7 @@
                 },
                 "examples" : {
                   "changeResponse200" : {
-                    "summary" : "Response to a successful API call.",
+                    "summary" : "Variable changed successfully.",
                     "value" : {
                       "status" : "*NORM",
                       "extendedMessage" : {
@@ -210,7 +210,7 @@
             }
           },
           "400" : {
-            "description" : "Something went wrong",
+            "description" : "The request was invalid or the user defined substitution variable could not be changed. The response contains `status` `*TERM` and one or more error messages; `field` identifies the input field in error, if any.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -236,14 +236,14 @@
       }
     },
     "/delete" : {
-      "summary" : "Delete the user defined variable",
-      "description" : "Use this path to delete the User defined variables",
+      "summary" : "Delete a user defined substitution variable",
+      "description" : "Removes an existing user defined substitution variable identified by its keyword, application code, and environment code.",
       "post" : {
-        "summary" : "Delete user defined variable",
-        "description" : "Delete user defined variable",
+        "summary" : "Delete a user defined substitution variable",
+        "description" : "Deletes an existing user defined substitution variable.\r\n\r\nThe variable to delete is identified by the combination of `keyword`, `applicationCode`, and `environmentCode`, which must match an existing variable. `keyValue` is not needed.\r\n\r\nSet `processingOptions.updateDB` to `0` to validate the request without deleting the variable.",
         "operationId" : "/delete",
         "requestBody" : {
-          "description" : "use this input to Delete User defined variable",
+          "description" : "Request payload for deleting a user defined substitution variable. `requestData.keyword` is required.",
           "content" : {
             "application/json" : {
               "schema" : {
@@ -255,7 +255,7 @@
         },
         "responses" : {
           "401" : {
-            "description" : "not authorized",
+            "description" : "Authentication failed or the bearer token is missing, invalid, or expired. Sign in again to obtain a new JWT.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -271,7 +271,7 @@
             }
           },
           "200" : {
-            "description" : "OK",
+            "description" : "User defined substitution variable deleted successfully. `responseData` is returned empty because the variable no longer exists.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -279,7 +279,7 @@
                 },
                 "examples" : {
                   "deleteResponse200" : {
-                    "summary" : "Response to a successful API call.",
+                    "summary" : "Variable deleted successfully.",
                     "value" : {
                       "status" : "*NORM",
                       "extendedMessage" : {
@@ -303,7 +303,7 @@
             }
           },
           "400" : {
-            "description" : "Something went wrong",
+            "description" : "The request was invalid or the user defined substitution variable could not be deleted. The response contains `status` `*TERM` and one or more error messages; `field` identifies the input field in error, if any.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -337,35 +337,35 @@
           "messageFile" : {
             "maxLength" : 10,
             "type" : "string",
-            "description" : "Message File"
+            "description" : "Name of the IBM i message file that contains the message, for example `OMSAPI`."
           },
           "messageID" : {
             "maxLength" : 7,
             "type" : "string",
-            "description" : "Message Identifier"
+            "description" : "Identifier of the message in the message file, for example `OMQ7032`."
           },
           "messageType" : {
             "maxLength" : 1,
             "type" : "string",
-            "description" : "Message Type 'E' indicates the Error type Message"
+            "description" : "Message type. `E` indicates an error message; blank indicates an informational or completion message."
           },
           "messageData" : {
             "maxLength" : 80,
             "type" : "string",
-            "description" : "Message Data"
+            "description" : "Substitution data that is merged into the message text."
           },
           "field" : {
             "maxLength" : 50,
             "type" : "string",
-            "description" : "Field in Error"
+            "description" : "Name of the request field the message refers to, for example `keyValue`. Blank when the message does not relate to a specific field."
           },
           "messageText" : {
             "maxLength" : 644,
             "type" : "string",
-            "description" : "Human readable message text."
+            "description" : "Human-readable message text, including the cause and recovery details. `&N` marks a line break."
           }
         },
-        "description" : "Returned message Details."
+        "description" : "Message returned by TD/OMS that describes the result of the request."
       },
       "processingOptions" : {
         "type" : "object",
@@ -373,19 +373,19 @@
           "updateDB" : {
             "maxLength" : 1,
             "type" : "string",
-            "description" : "Specify '1' to update the database or '0' to not update but check only.",
+            "description" : "Controls whether the database is updated.\r\n\r\n- `1`: perform the operation and update the database.\r\n- `0`: validate the request only; the database is not changed.",
             "default" : "1",
             "enum" : [ "0", "1" ]
           },
           "updateBuffer" : {
             "maxLength" : 1,
             "type" : "string",
-            "description" : "Specify '1' to update the returned data with the lastest values or '0' to not return the latest data.",
+            "description" : "Controls whether the latest data is returned in `responseData`.\r\n\r\n- `1`: return the user defined substitution variable as it is stored after the operation.\r\n- `0`: do not return the latest data.",
             "default" : "1",
             "enum" : [ "0", "1" ]
           }
         },
-        "description" : "Update DataBase and Update Buffer"
+        "description" : "Options that control how the request is processed. When omitted, the database is updated and the latest data is returned."
       },
       "addRequest" : {
         "type" : "object",
@@ -400,7 +400,7 @@
             "$ref" : "#/components/schemas/processingOptions"
           }
         },
-        "description" : "Add Request"
+        "description" : "Request payload for adding a user defined substitution variable."
       },
       "changeRequest" : {
         "type" : "object",
@@ -415,7 +415,7 @@
             "$ref" : "#/components/schemas/processingOptions"
           }
         },
-        "description" : "Change user defined variables"
+        "description" : "Request payload for changing a user defined substitution variable."
       },
       "responseData" : {
         "type" : "object",
@@ -423,25 +423,25 @@
           "keyword" : {
             "maxLength" : 15,
             "type" : "string",
-            "description" : "Keyword"
+            "description" : "Keyword of the user defined substitution variable, without the `&UDV` prefix."
           },
           "applicationCode" : {
             "maxLength" : 5,
             "type" : "string",
-            "description" : "Application Code"
+            "description" : "Application code the variable belongs to. Blank when no application code was specified."
           },
           "environmentCode" : {
             "maxLength" : 5,
             "type" : "string",
-            "description" : "Environment Code"
+            "description" : "Environment code the variable belongs to. Blank when no environment code was specified."
           },
           "keyValue" : {
             "maxLength" : 256,
             "type" : "string",
-            "description" : "Key Value"
+            "description" : "Substitution value that replaces the variable when it is used in an action definition."
           }
         },
-        "description" : "",
+        "description" : "User defined substitution variable as stored by TD/OMS after the operation. Fields are returned blank when `processingOptions.updateBuffer` is `0` or when the variable was deleted.",
         "x-library" : "V170KEP",
         "x-pfname" : "OMUDV",
         "x-fieldSchemaNameType" : "Normalized"
@@ -459,7 +459,7 @@
             "$ref" : "#/components/schemas/processingOptions"
           }
         },
-        "description" : "Delete User defined variable"
+        "description" : "Request payload for deleting a user defined substitution variable."
       },
       "response" : {
         "type" : "object",
@@ -467,7 +467,7 @@
           "status" : {
             "maxLength" : 5,
             "type" : "string",
-            "description" : "Returned status"
+            "description" : "Completion status of the request. `*NORM` indicates that the request completed normally."
           },
           "extendedMessage" : {
             "$ref" : "#/components/schemas/extendedMessage"
@@ -476,12 +476,12 @@
             "$ref" : "#/components/schemas/responseData"
           }
         },
-        "description" : "Returned response"
+        "description" : "Response returned when the request completes. Contains the completion status, the completion message, and the resulting user defined substitution variable data."
       },
       "interfaceLevel" : {
         "maxLength" : 8,
         "type" : "string",
-        "description" : "The interface level should be V16R1M0",
+        "description" : "Interface level of the API. This API currently accepts only `V16R1M0`.",
         "default" : "V16R1M0",
         "enum" : [ "V16R1M0" ]
       },
@@ -492,29 +492,29 @@
           "keyword" : {
             "maxLength" : 15,
             "type" : "string",
-            "description" : "The User defined substitution variable which can be used in action definition and will be substituted with the defined substitution value when the action is executed. The prefix '&UDV' will be added to the variable name you provide.",
+            "description" : "Keyword of the user defined substitution variable, up to 15 characters. TD/OMS adds the `&UDV` prefix, so keyword `VAR1` is referenced in action definitions as `&UDVVAR1`. When the action is executed, the variable is replaced by its substitution value.\r\n\r\nTogether with `applicationCode` and `environmentCode`, the keyword identifies the variable.",
             "example" : "VAR1"
           },
           "applicationCode" : {
             "maxLength" : 5,
             "type" : "string",
-            "description" : "Specify the application code.\r\nA blank value is allowed in the application code field.",
+            "description" : "Application code the variable belongs to. A blank value is allowed.\r\n\r\nTogether with `keyword` and `environmentCode`, the application code identifies the variable.",
             "example" : "XMP"
           },
           "environmentCode" : {
             "maxLength" : 5,
             "type" : "string",
-            "description" : "Specify the environment code.\r\nA blank value is allowed in the environment code field.",
+            "description" : "Environment code the variable belongs to. A blank value is allowed.\r\n\r\nTogether with `keyword` and `applicationCode`, the environment code identifies the variable.",
             "example" : "*DEV"
           },
           "keyValue" : {
             "maxLength" : 256,
             "type" : "string",
-            "description" : "The substition value by which the substitution is replaced when an user defined substition variable is used in an action definition.                                        ",
+            "description" : "Substitution value, up to 256 characters, that replaces the user defined substitution variable when it is used in an action definition. Required when adding or changing a variable; not used when deleting.",
             "example" : "TESTKEYWORD"
           }
         },
-        "description" : "",
+        "description" : "Identifies the user defined substitution variable and, for add and change requests, supplies its substitution value.",
         "x-library" : "V170KEP",
         "x-pfname" : "OMUDV",
         "x-fieldSchemaNameType" : "Normalized"
@@ -525,7 +525,7 @@
           "status" : {
             "maxLength" : 5,
             "type" : "string",
-            "description" : "Returned Status"
+            "description" : "Completion status of the request. `*TERM` indicates that the request ended with errors."
           },
           "extendedMessage" : {
             "maxItems" : 50,
@@ -535,14 +535,14 @@
             }
           }
         },
-        "description" : "This contains detailed Error messages."
+        "description" : "Error response that contains the completion status and one or more detailed error messages."
       }
     },
     "responses" : { },
     "parameters" : { },
     "examples" : {
       "Response401" : {
-        "summary" : "Not authorized.",
+        "summary" : "Not authorized",
         "value" : {
           "messageFile" : "OMSAPI",
           "messageID" : "OMQF201",
@@ -553,7 +553,7 @@
         }
       },
       "Response400" : {
-        "summary" : "Something went wrong.",
+        "summary" : "Request failed",
         "value" : {
           "status" : "*TERM",
           "extendedMessage" : [ {
@@ -571,7 +571,7 @@
     "securitySchemes" : {
       "JWT" : {
         "type" : "http",
-        "description" : "JWT security",
+        "description" : "JWT bearer token authentication. Send the token in the `Authorization` header as `Bearer <token>`.",
         "scheme" : "bearer",
         "bearerFormat" : "JWT"
       }
