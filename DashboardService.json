@@ -1,8 +1,8 @@
 {
   "openapi" : "3.0.1",
   "info" : {
-    "title" : "TD/OMS Dashboard Service",
-    "description" : "This API will fetch the dashboard information.",
+    "title" : "OMS Dashboard Service",
+    "description" : "The OMS Dashboard Service REST API gets dashboard chart data from TD/OMS. Use the execute-query operation with a chart UUID. The operation returns chart rows and column values. A valid bearer JWT is necessary to use this API.",
     "contact" : {
       "name" : "Remainsoftware",
       "url" : "https://remainsoftware.com",
@@ -17,26 +17,29 @@
       "server" : "https://plato.remainsoftware.com:45111/generator",
       "object" : "OMRDASH",
       "library" : "V18T0039",
-      "srclibrary" : "V18T0039S"
+      "srclibrary" : "V18T0039S",
+      "file" : "DashboardService.json"
     }
   },
   "servers" : [ {
     "url" : "{protocol}://{host}:{port}/{library}/OMRDASH",
-    "description" : "TD/OMS Dashboard server",
+    "description" : "A TD/OMS Dashboard server.",
     "variables" : {
       "protocol" : {
+        "description" : "The protocol to use to connect to the service.",
         "enum" : [ "http", "https" ],
         "default" : "https"
       },
       "host" : {
+        "description" : "The host name of the API server.",
         "default" : "plato.remainsoftware.com"
       },
       "library" : {
-        "description" : "The TD/OMS library",
+        "description" : "The TD/OMS library that contains the Dashboard service.",
         "default" : "OMS"
       },
       "port" : {
-        "description" : "",
+        "description" : "The port on which the TD/OMS API server listens.",
         "default" : "45011"
       }
     }
@@ -50,11 +53,13 @@
   "paths" : {
     "/dashboard/execute/query" : {
       "summary" : "Execute  the dashboard query",
+      "description" : "Executes the TD/OMS dashboard query that relates to the supplied chart UUID. The operation returns the chart rows.",
       "post" : {
         "summary" : "Returns the query result as an array of rows",
-        "description" : "Returns the query result as an array of rows",
+        "description" : "Returns the dashboard chart data as an array of rows. Each row contains named columns. Each column has a name and a value.",
         "operationId" : "executeQuery",
         "requestBody" : {
+          "description" : "The UUID of the dashboard chart to query.",
           "content" : {
             "application/json" : {
               "schema" : {
@@ -70,7 +75,7 @@
         },
         "responses" : {
           "200" : {
-            "description" : "OK",
+            "description" : "The dashboard query completed. The chart rows are returned.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -116,7 +121,7 @@
             }
           },
           "401" : {
-            "description" : "Unauthorized",
+            "description" : "Authentication failed. The bearer JWT is missing or expired.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -136,7 +141,7 @@
             }
           },
           "400" : {
-            "description" : "Invalid Input",
+            "description" : "The chart UUID is invalid. The request cannot be processed.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -181,18 +186,18 @@
         "properties" : {
           "status" : {
             "type" : "string",
-            "description" : "Return status. See the description of the operation to see what values can be returned."
+            "description" : "The TD/OMS return status. A normal result is `*NORM`. If an error occurs, the `messages` array gives the details."
           },
           "messages" : {
             "maxItems" : 50,
             "type" : "array",
-            "description" : "General error messages",
+            "description" : "The TD/OMS warnings or errors that the operation returns.",
             "items" : {
               "$ref" : "#/components/schemas/message"
             }
           }
         },
-        "description" : "The return status object"
+        "description" : "The TD/OMS return status and messages for the dashboard result."
       },
       "message" : {
         "type" : "object",
@@ -200,30 +205,30 @@
           "messageText" : {
             "maxLength" : 256,
             "type" : "string",
-            "description" : "It contains the first level message text."
+            "description" : "The short text that describes the TD/OMS message."
           },
           "messageID" : {
             "maxLength" : 10,
             "type" : "string",
-            "description" : "It contains the message id of the message : Example - CPF0000"
+            "description" : "The TD/OMS message identifier. For example: `CPF0000` or `OMQ5030`."
           },
           "messageTextExtended" : {
             "maxLength" : 1024,
             "type" : "string",
-            "description" : "It contains the additional message information"
+            "description" : "Additional information for the TD/OMS message. This can include the cause and the necessary action."
           }
         },
-        "description" : "message object"
+        "description" : "A TD/OMS message. It includes short text, an identifier, and optional additional information."
       },
       "listInput" : {
         "type" : "object",
         "properties" : {
           "UUID" : {
             "type" : "string",
-            "description" : "The uuid of the chart to get the data for."
+            "description" : "The unique identifier of the dashboard chart to query."
           }
         },
-        "description" : "The list input"
+        "description" : "The parameters used to identify and execute a dashboard chart query."
       },
       "listResponse" : {
         "type" : "object",
@@ -234,12 +239,13 @@
           "rows" : {
             "maxItems" : 100,
             "type" : "array",
-            "description" : "An array of chart rows.",
+            "description" : "The chart data rows that the dashboard query returns.",
             "items" : {
               "$ref" : "#/components/schemas/row"
             }
           }
-        }
+        },
+        "description" : "The dashboard query result. It includes the TD/OMS return status and chart rows."
       },
       "column" : {
         "type" : "object",
@@ -247,15 +253,15 @@
           "name" : {
             "maxLength" : 256,
             "type" : "string",
-            "description" : "The name of the column"
+            "description" : "The name or identifier of the chart column."
           },
           "value" : {
             "maxLength" : 256,
             "type" : "string",
-            "description" : "The value of the column"
+            "description" : "The value of the chart column. The value can be text or a number."
           }
         },
-        "description" : "This is a dynamic json object  that contains x number of key value pairs representing the information in the chart.\r\n\r\nExample:"
+        "description" : "A name and value pair for one column in a dashboard chart row."
       },
       "row" : {
         "type" : "object",
@@ -263,18 +269,18 @@
           "columns" : {
             "maxItems" : 256,
             "type" : "array",
-            "description" : "An array of columns",
+            "description" : "The named columns in this dashboard chart row.",
             "items" : {
               "$ref" : "#/components/schemas/column"
             }
           }
         },
-        "description" : "The row of the chart"
+        "description" : "A single chart data row. It contains one or more column name and value pairs."
       }
     },
     "responses" : {
       "401" : {
-        "description" : "Unauthorized",
+        "description" : "Authentication failed. The bearer JWT is missing or expired.",
         "content" : {
           "application/json" : {
             "schema" : {
@@ -287,12 +293,13 @@
     "securitySchemes" : {
       "JWT" : {
         "type" : "http",
-        "description" : "JWT Validation",
+        "description" : "Validates the JWT.",
         "scheme" : "bearer",
         "bearerFormat" : "JWT"
       },
       "bearer" : {
         "type" : "http",
+        "description" : "The bearer JWT used to authenticate TD/OMS API operations.",
         "scheme" : "bearer"
       }
     },
