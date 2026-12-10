@@ -1,8 +1,8 @@
 {
   "openapi" : "3.0.1",
   "info" : {
-    "title" : "TD/OMS Request API",
-    "description" : "The TD/OMS Request API allows you to interact with a request. You can Create, Change or Delete a request. Also other actions like Copy, Connect, Disconnect, Ratify, Complete and Status are available.",
+    "title" : "OMS Request Service",
+    "description" : "The TD/OMS Request Service REST API creates, changes, deletes, copies, connects, disconnects, renames, ratifies, completes, and reports the status of TD/OMS requests. Requests are identified by an application code and request number. All mutation operations support database-update and returned-buffer controls through processing options.",
     "termsOfService" : "",
     "contact" : {
       "name" : "Remain Software",
@@ -17,30 +17,30 @@
     "x-restgeninfo" : {
       "server" : "https://plato.remainsoftware.com:45111/generator",
       "library" : "V15T0352",
-      "file" : "RequestAPI.json",
+      "file" : "RequestService.json",
       "srclibrary" : "V15T0352S",
       "object" : "OMQRRE"
     }
   },
   "servers" : [ {
     "url" : "{protocol}://{host}:{port}/{library}/OMQRRE",
-    "description" : "A dynamic https host",
+    "description" : "A dynamic https host.",
     "variables" : {
       "host" : {
-        "description" : "The host serving the API",
+        "description" : "The host serving the API.",
         "default" : "plato.remainsoftware.com"
       },
       "library" : {
-        "description" : "The TD/OMS library",
+        "description" : "TD/OMS library.",
         "default" : "OMS"
       },
       "protocol" : {
-        "description" : "Protocol",
+        "description" : "Protocol.",
         "default" : "https",
         "enum" : [ "https", "http" ]
       },
       "port" : {
-        "description" : "The port to which the server is listening",
+        "description" : "Port on which the server is listening.",
         "default" : "45011"
       }
     }
@@ -50,14 +50,14 @@
   } ],
   "paths" : {
     "/add" : {
-      "summary" : "add request",
-      "description" : "add request",
+      "summary" : "Create a TD/OMS request.",
+      "description" : "Creates a new request in TD/OMS for the specified application and returns the created request details and processing messages.",
       "post" : {
         "summary" : "Add a request",
         "description" : "A new request is added using this path.",
         "operationId" : "addRequest",
         "requestBody" : {
-          "description" : "Add Request",
+          "description" : "Request payload containing the interface level, request data, and add processing options.",
           "content" : {
             "application/json" : {
               "schema" : {
@@ -85,7 +85,7 @@
             }
           },
           "400" : {
-            "description" : "something went wrong",
+            "description" : "One or more validation or processing errors occurred. Inspect the extended message in the response.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -101,7 +101,7 @@
             }
           },
           "401" : {
-            "description" : "not authorized",
+            "description" : "The JWT bearer token is missing, invalid, expired, or does not authorize this operation.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -117,7 +117,7 @@
             }
           },
           "404" : {
-            "description" : "not found",
+            "description" : "The requested request resource or endpoint was not found.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -137,14 +137,14 @@
       }
     },
     "/change" : {
-      "summary" : "change request",
-      "description" : "change request",
+      "summary" : "Change a TD/OMS request.",
+      "description" : "Changes an existing TD/OMS request identified by application code and request number.",
       "post" : {
         "summary" : "Change a request",
-        "description" : "An existing request is changed using this path.",
+        "description" : "Changes an existing request. Use *SAME in optional fields to retain their current values.",
         "operationId" : "changeRequest",
         "requestBody" : {
-          "description" : "Change Request",
+          "description" : "Request payload containing the request identity, changed fields, and processing options.",
           "content" : {
             "application/json" : {
               "schema" : {
@@ -172,7 +172,7 @@
             }
           },
           "400" : {
-            "description" : "something went wrong",
+            "description" : "One or more validation or processing errors occurred. Inspect the extended message in the response.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -188,7 +188,7 @@
             }
           },
           "401" : {
-            "description" : "not authorized",
+            "description" : "The JWT bearer token is missing, invalid, expired, or does not authorize this operation.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -204,7 +204,7 @@
             }
           },
           "404" : {
-            "description" : "not found",
+            "description" : "The requested request resource or endpoint was not found.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -224,14 +224,14 @@
       }
     },
     "/connect" : {
-      "summary" : "connect task",
-      "description" : "connect task",
+      "summary" : "Connect a task to a TD/OMS request.",
+      "description" : "Associates one or more TD/OMS tasks with an existing request.",
       "post" : {
         "summary" : "Connect a task to the request",
-        "description" : "A task is connected to the request using this path.",
+        "description" : "Connects a task to the request. The task code can be *ALL or a specific task number.",
         "operationId" : "connectRequest",
         "requestBody" : {
-          "description" : "Connect Task",
+          "description" : "Request payload identifying the request and task connection options.",
           "content" : {
             "application/json" : {
               "schema" : {
@@ -259,7 +259,7 @@
             }
           },
           "400" : {
-            "description" : "something went wrong",
+            "description" : "One or more validation or processing errors occurred. Inspect the extended message in the response.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -275,7 +275,7 @@
             }
           },
           "401" : {
-            "description" : "not authorized",
+            "description" : "The JWT bearer token is missing, invalid, expired, or does not authorize this operation.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -291,7 +291,7 @@
             }
           },
           "404" : {
-            "description" : "not found",
+            "description" : "The requested request resource or endpoint was not found.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -311,14 +311,14 @@
       }
     },
     "/delete" : {
-      "summary" : "deleteRequest",
-      "description" : "deleteRequest",
+      "summary" : "Delete a TD/OMS request.",
+      "description" : "Deletes or logically removes a TD/OMS request identified by application code and request number.",
       "post" : {
         "summary" : "delete a Request",
-        "description" : "A task is deleted using this path.",
+        "description" : "Deletes a request identified by application code and request number.",
         "operationId" : "deleteRequest",
         "requestBody" : {
-          "description" : "Delete Request",
+          "description" : "Request payload containing the request identity and delete processing options.",
           "content" : {
             "application/json" : {
               "schema" : {
@@ -346,7 +346,7 @@
             }
           },
           "400" : {
-            "description" : "something went wrong",
+            "description" : "One or more validation or processing errors occurred. Inspect the extended message in the response.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -362,7 +362,7 @@
             }
           },
           "401" : {
-            "description" : "not authorized",
+            "description" : "The JWT bearer token is missing, invalid, expired, or does not authorize this operation.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -378,7 +378,7 @@
             }
           },
           "404" : {
-            "description" : "not found",
+            "description" : "The requested request resource or endpoint was not found.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -398,14 +398,14 @@
       }
     },
     "/complete" : {
-      "summary" : "complete task",
-      "description" : "complete task",
+      "summary" : "Complete a TD/OMS request.",
+      "description" : "Marks an existing TD/OMS request complete and optionally records a completion reason.",
       "post" : {
         "summary" : "complete a request",
-        "description" : "A request is completed using this path.",
+        "description" : "Completes a request and, where supplied, applies the specified completion reason code.",
         "operationId" : "completeRequest",
         "requestBody" : {
-          "description" : "Complete Task",
+          "description" : "Request payload containing the request identity, completion reason, and processing options.",
           "content" : {
             "application/json" : {
               "schema" : {
@@ -433,7 +433,7 @@
             }
           },
           "400" : {
-            "description" : "something went wrong",
+            "description" : "One or more validation or processing errors occurred. Inspect the extended message in the response.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -449,7 +449,7 @@
             }
           },
           "401" : {
-            "description" : "not authorized",
+            "description" : "The JWT bearer token is missing, invalid, expired, or does not authorize this operation.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -465,7 +465,7 @@
             }
           },
           "404" : {
-            "description" : "not found",
+            "description" : "The requested request resource or endpoint was not found.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -485,14 +485,14 @@
       }
     },
     "/disconnect" : {
-      "summary" : "Disconnect Request",
-      "description" : "Disconnect Request",
+      "summary" : "Disconnect a task from a TD/OMS request.",
+      "description" : "Removes the association between a TD/OMS task and an existing request.",
       "post" : {
         "summary" : "Disconnect a Request",
-        "description" : "Disconnect a Request",
+        "description" : "Disconnects a task from the request identified by application code and request number.",
         "operationId" : "disconnectRequest",
         "requestBody" : {
-          "description" : "Disconnect Request",
+          "description" : "Request payload identifying the request, task, and disconnect processing options.",
           "content" : {
             "application/json" : {
               "schema" : {
@@ -520,7 +520,7 @@
             }
           },
           "400" : {
-            "description" : "something went wring",
+            "description" : "One or more validation or processing errors occurred. Inspect the extended message in the response.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -536,7 +536,7 @@
             }
           },
           "401" : {
-            "description" : "not authorized",
+            "description" : "The JWT bearer token is missing, invalid, expired, or does not authorize this operation.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -552,7 +552,7 @@
             }
           },
           "404" : {
-            "description" : "not found",
+            "description" : "The requested request resource or endpoint was not found.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -572,14 +572,14 @@
       }
     },
     "/ratify" : {
-      "summary" : "Ratify Request",
-      "description" : "Ratify Request",
+      "summary" : "Ratify a TD/OMS request.",
+      "description" : "Ratifies an existing TD/OMS request using the supplied ratification group and code.",
       "post" : {
         "summary" : "Ratify a Request",
-        "description" : "Ratify a Request",
+        "description" : "Ratifies a request using the supplied ratification group and ratification code.",
         "operationId" : "ratifyRequest",
         "requestBody" : {
-          "description" : "Ratify Request",
+          "description" : "Request payload containing the request identity and ratification processing options.",
           "content" : {
             "application/json" : {
               "schema" : {
@@ -607,7 +607,7 @@
             }
           },
           "400" : {
-            "description" : "something went wring",
+            "description" : "One or more validation or processing errors occurred. Inspect the extended message in the response.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -623,7 +623,7 @@
             }
           },
           "401" : {
-            "description" : "not authorized",
+            "description" : "The JWT bearer token is missing, invalid, expired, or does not authorize this operation.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -639,7 +639,7 @@
             }
           },
           "404" : {
-            "description" : "not found",
+            "description" : "The requested request resource or endpoint was not found.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -659,14 +659,14 @@
       }
     },
     "/rename" : {
-      "summary" : "Rename a Request",
-      "description" : "Rename a Request",
+      "summary" : "Rename a TD/OMS request.",
+      "description" : "Copies or moves a request to a new application code and request number.",
       "post" : {
         "summary" : "Rename a Request",
-        "description" : "Rename a Request",
+        "description" : "Renames or moves a request to the target application code and request number.",
         "operationId" : "renameRequest",
         "requestBody" : {
-          "description" : "Rename Request",
+          "description" : "Request payload containing the source request identity, target identity, and processing options.",
           "content" : {
             "application/json" : {
               "schema" : {
@@ -694,7 +694,7 @@
             }
           },
           "400" : {
-            "description" : "something went wring",
+            "description" : "One or more validation or processing errors occurred. Inspect the extended message in the response.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -710,7 +710,7 @@
             }
           },
           "401" : {
-            "description" : "not authorized",
+            "description" : "The JWT bearer token is missing, invalid, expired, or does not authorize this operation.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -726,7 +726,7 @@
             }
           },
           "404" : {
-            "description" : "not found",
+            "description" : "The requested request resource or endpoint was not found.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -746,14 +746,14 @@
       }
     },
     "/status" : {
-      "summary" : "Calculate a reuqest status",
-      "description" : "Calculate a reuqest status",
+      "summary" : "Calculate a TD/OMS request status.",
+      "description" : "Calculates and returns the current status and related response data for a TD/OMS request.",
       "post" : {
-        "summary" : "Caluclate a request status",
-        "description" : "Caluclate a request status",
+        "summary" : "Calculate a request status",
+        "description" : "Calculates the status of a request and returns the current request response data.",
         "operationId" : "statusRequest",
         "requestBody" : {
-          "description" : "Status Request",
+          "description" : "Request payload containing the request identity and status-processing options.",
           "content" : {
             "application/json" : {
               "schema" : {
@@ -781,7 +781,7 @@
             }
           },
           "400" : {
-            "description" : "something went wring",
+            "description" : "One or more validation or processing errors occurred. Inspect the extended message in the response.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -797,7 +797,7 @@
             }
           },
           "401" : {
-            "description" : "not authorized",
+            "description" : "The JWT bearer token is missing, invalid, expired, or does not authorize this operation.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -813,7 +813,7 @@
             }
           },
           "404" : {
-            "description" : "not found",
+            "description" : "The requested request resource or endpoint was not found.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -833,14 +833,14 @@
       }
     },
     "/copy" : {
-      "summary" : "copyRequest",
-      "description" : "copyRequest",
+      "summary" : "Copy a TD/OMS request.",
+      "description" : "Copies an existing TD/OMS request to the destination application and request specified in the processing options.",
       "post" : {
         "summary" : "copy a Request",
-        "description" : "A task is copied using this path.",
+        "description" : "Copies a request to a target application code and request number.",
         "operationId" : "copyRequest",
         "requestBody" : {
-          "description" : "Copy  Request",
+          "description" : "Request payload containing the source request identity, destination options, and processing controls.",
           "content" : {
             "application/json" : {
               "schema" : {
@@ -868,7 +868,7 @@
             }
           },
           "400" : {
-            "description" : "something went wrong",
+            "description" : "One or more validation or processing errors occurred. Inspect the extended message in the response.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -884,7 +884,7 @@
             }
           },
           "401" : {
-            "description" : "not authorized",
+            "description" : "The JWT bearer token is missing, invalid, expired, or does not authorize this operation.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -900,7 +900,7 @@
             }
           },
           "404" : {
-            "description" : "not found",
+            "description" : "The requested request resource or endpoint was not found.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -956,7 +956,7 @@
             "description" : "The human readable message text"
           }
         },
-        "description" : "It contains all the error messages returned by the API."
+        "description" : "Contains one or more IBM i messages returned by a TD/OMS Request Service operation."
       },
       "requestResponse" : {
         "type" : "object",
@@ -975,10 +975,10 @@
           "longDescription" : {
             "maxLength" : 65535,
             "type" : "string",
-            "description" : "Long Description"
+            "description" : "Detailed text description returned for the request, when available."
           }
         },
-        "description" : "dsdgsgd",
+        "description" : "Response returned by a successful TD/OMS request operation, including processing messages, status, request data, and optional long description.",
         "x-pfname" : "OMERR",
         "x-fieldSchemaNameType" : "Normalized",
         "x-library" : "OMSRUN51"
@@ -989,12 +989,12 @@
           "applicationCode" : {
             "maxLength" : 5,
             "type" : "string",
-            "description" : "Application Code"
+            "description" : "Application code that owns the request."
           },
           "requestNumber" : {
             "maxLength" : 10,
             "type" : "string",
-            "description" : "Request Number"
+            "description" : "TD/OMS request number."
           },
           "requestType" : {
             "maxLength" : 1,
@@ -1082,11 +1082,11 @@
             "description" : "Free User Space"
           }
         },
-        "description" : "Contains all output fields"
+        "description" : "Contains the request fields returned by the TD/OMS Request Service."
       },
       "message" : {
         "type" : "string",
-        "description" : "message",
+        "description" : "Human-readable text explaining why the requested resource or operation was not found.",
         "example" : "Not found."
       },
       "addProcessingOption" : {
@@ -1102,7 +1102,7 @@
           "updateBuffer" : {
             "maxLength" : 1,
             "type" : "string",
-            "description" : "Specify '1' to update the returned data with the lastest values or '0' to not return the latest task data.",
+            "description" : "Specify '1' to refresh the returned request data with the latest values or '0' to return only the data held by the operation.",
             "default" : "1",
             "enum" : [ "0", "1" ]
           },
@@ -1114,7 +1114,7 @@
             "enum" : [ "0", "1" ]
           }
         },
-        "description" : "Enter processing array input here for add request"
+        "description" : "Processing controls applied when adding a request."
       },
       "addRequestRequest" : {
         "type" : "object",
@@ -1122,7 +1122,7 @@
           "interfaceLevel" : {
             "maxLength" : 8,
             "type" : "string",
-            "description" : "The interface level must be V3R0M0",
+            "description" : "TD/OMS interface level. The supported value is V3R0M0.",
             "default" : "V3R0M0",
             "enum" : [ "V3R0M0" ]
           },
@@ -1133,7 +1133,7 @@
             "$ref" : "#/components/schemas/addData"
           }
         },
-        "description" : "Input schema for adding a new request"
+        "description" : "Payload for creating a request, including interface level, request data, and processing options."
       },
       "changeData" : {
         "type" : "object",
@@ -1231,7 +1231,7 @@
           "longDescription" : {
             "maxLength" : 65535,
             "type" : "string",
-            "description" : "longDescription",
+            "description" : "Optional detailed text description for the request.",
             "default" : "*SAME",
             "enum" : [ "*SAME" ]
           }
@@ -1248,7 +1248,7 @@
           "interfaceLevel" : {
             "maxLength" : 8,
             "type" : "string",
-            "description" : "Interface Level",
+            "description" : "TD/OMS interface level. The supported value is V3R0M0.",
             "default" : "V3R0M0",
             "enum" : [ "V3R0M0" ]
           },
@@ -1259,7 +1259,7 @@
             "$ref" : "#/components/schemas/changeProcessingOption"
           }
         },
-        "description" : "A request is changed using this schema."
+        "description" : "Payload for changing a request, including the changed request fields and processing options."
       },
       "connectData" : {
         "type" : "object",
@@ -1267,17 +1267,17 @@
           "applicationCode" : {
             "maxLength" : 5,
             "type" : "string",
-            "description" : "application code",
+            "description" : "Application code that owns the request.",
             "example" : "XMP"
           },
           "requestCode" : {
             "maxLength" : 10,
             "type" : "string",
-            "description" : "request Code",
+            "description" : "Request number to which the task is connected.",
             "example" : "XR0019"
           }
         },
-        "description" : "schema to connect the task with request."
+        "description" : "Identifies the application code and request number for a task connection."
       },
       "connectProcessingOption" : {
         "type" : "object",
@@ -1285,7 +1285,7 @@
           "applicationCodeFix" : {
             "maxLength" : 5,
             "type" : "string",
-            "description" : "application Code Fix",
+            "description" : "Application code scope for the task. *APPL uses the application code from the request.",
             "default" : "*APPL",
             "enum" : [ "*APPL" ]
           },
@@ -1307,12 +1307,12 @@
           "updateBuffer" : {
             "maxLength" : 1,
             "type" : "string",
-            "description" : "Specify '1' to update the returned data with the lastest values or '0' to not return the latest task data.",
+            "description" : "Specify '1' to refresh the returned request data with the latest values or '0' to return only the data held by the operation.",
             "default" : "1",
             "enum" : [ "0", "1" ]
           }
         },
-        "description" : "Enter processing array input here for connect request"
+        "description" : "Processing controls applied when connecting tasks to a request."
       },
       "completeData" : {
         "type" : "object",
@@ -1360,12 +1360,12 @@
           "updateBuffer" : {
             "maxLength" : 1,
             "type" : "string",
-            "description" : "Specify '1' to update the returned data with the lastest values or '0' to not return the latest task data.",
+            "description" : "Specify '1' to refresh the returned request data with the latest values or '0' to return only the data held by the operation.",
             "default" : "1",
             "enum" : [ "0", "1" ]
           }
         },
-        "description" : "Enter processing array input here for complete request"
+        "description" : "Processing controls applied when completing a request."
       },
       "completeRequestRequest" : {
         "type" : "object",
@@ -1373,7 +1373,7 @@
           "interfaceLevel" : {
             "maxLength" : 8,
             "type" : "string",
-            "description" : "The interface level must be V3R0M0",
+            "description" : "TD/OMS interface level. The supported value is V3R0M0.",
             "default" : "V3R0M0",
             "enum" : [ "V3R0M0" ]
           },
@@ -1384,7 +1384,7 @@
             "$ref" : "#/components/schemas/completeData"
           }
         },
-        "description" : "Input schema for completing a request"
+        "description" : "Payload for completing a request, including request data and processing options."
       },
       "copyData" : {
         "type" : "object",
@@ -1425,7 +1425,7 @@
           "updateBuffer" : {
             "maxLength" : 1,
             "type" : "string",
-            "description" : "Specify '1' to update the returned data with the lastest values or '0' to not return the latest task data.",
+            "description" : "Specify '1' to refresh the returned request data with the latest values or '0' to return only the data held by the operation.",
             "default" : "1",
             "enum" : [ "0", "1" ]
           },
@@ -1442,7 +1442,7 @@
             "example" : "*GEN"
           }
         },
-        "description" : "Enter processing array input here for copy request"
+        "description" : "Processing controls applied when copying a request."
       },
       "disconnectData" : {
         "type" : "object",
@@ -1483,7 +1483,7 @@
           "updateBuffer" : {
             "maxLength" : 1,
             "type" : "string",
-            "description" : "Specify '1' to update the returned data with the lastest values or '0' to not return the latest task data.",
+            "description" : "Specify '1' to refresh the returned request data with the latest values or '0' to return only the data held by the operation.",
             "default" : "1",
             "enum" : [ "0", "1" ]
           },
@@ -1503,7 +1503,7 @@
             "enum" : [ "*ALL" ]
           }
         },
-        "description" : "Enter processing array input here for disconnect request"
+        "description" : "Processing controls applied when disconnecting tasks from a request."
       },
       "disconnectRequestRequest" : {
         "type" : "object",
@@ -1511,7 +1511,7 @@
           "interfaceLevel" : {
             "maxLength" : 8,
             "type" : "string",
-            "description" : "Interface Level",
+            "description" : "TD/OMS interface level. The supported value is V3R0M0.",
             "default" : "V3R0M0",
             "enum" : [ "V3R0M0" ]
           },
@@ -1522,7 +1522,7 @@
             "$ref" : "#/components/schemas/disconnectData"
           }
         },
-        "description" : "Input schema for disconnecting the request"
+        "description" : "Payload for disconnecting tasks from a request, including processing options."
       },
       "ratifyData" : {
         "type" : "object",
@@ -1563,7 +1563,7 @@
           "updateBuffer" : {
             "maxLength" : 1,
             "type" : "string",
-            "description" : "Specify '1' to update the returned data with the lastest values or '0' to not return the latest task data.",
+            "description" : "Specify '1' to refresh the returned request data with the latest values or '0' to return only the data held by the operation.",
             "default" : "1",
             "enum" : [ "0", "1" ]
           },
@@ -1581,7 +1581,7 @@
             "enum" : [ "0", "1" ]
           }
         },
-        "description" : "Enter processing array input here for ratify request"
+        "description" : "Processing controls applied when ratifying a request."
       },
       "ratifyRequestRequest" : {
         "type" : "object",
@@ -1589,7 +1589,7 @@
           "interfaceLevel" : {
             "maxLength" : 8,
             "type" : "string",
-            "description" : "Interface Level",
+            "description" : "TD/OMS interface level. The supported value is V3R0M0.",
             "default" : "V3R0M0",
             "enum" : [ "V3R0M0" ]
           },
@@ -1600,7 +1600,7 @@
             "$ref" : "#/components/schemas/ratifyData"
           }
         },
-        "description" : "Input schema for ratify the request"
+        "description" : "Payload for ratifying a request, including the ratification group and code."
       },
       "renameData" : {
         "type" : "object",
@@ -1641,7 +1641,7 @@
           "updateBuffer" : {
             "maxLength" : 1,
             "type" : "string",
-            "description" : "Specify '1' to update the returned data with the lastest values or '0' to not return the latest task data.",
+            "description" : "Specify '1' to refresh the returned request data with the latest values or '0' to return only the data held by the operation.",
             "default" : "1",
             "enum" : [ "0", "1" ]
           },
@@ -1659,7 +1659,7 @@
             "enum" : [ "*GEN" ]
           }
         },
-        "description" : "Enter processing array input here for rename request"
+        "description" : "Processing controls applied when renaming or moving a request."
       },
       "renameRequestRequest" : {
         "type" : "object",
@@ -1667,7 +1667,7 @@
           "interfaceLevel" : {
             "maxLength" : 8,
             "type" : "string",
-            "description" : "Interface Level",
+            "description" : "TD/OMS interface level. The supported value is V3R0M0.",
             "default" : "V3R0M0",
             "enum" : [ "V3R0M0" ]
           },
@@ -1678,7 +1678,7 @@
             "$ref" : "#/components/schemas/renameData"
           }
         },
-        "description" : "Input schema for rename the request"
+        "description" : "Payload for renaming or moving a request, including the target identity."
       },
       "statusProcessingOption" : {
         "type" : "object",
@@ -1693,12 +1693,12 @@
           "updateBuffer" : {
             "maxLength" : 1,
             "type" : "string",
-            "description" : "Specify '1' to update the returned data with the lastest values or '0' to not return the latest task data.",
+            "description" : "Specify '1' to refresh the returned request data with the latest values or '0' to return only the data held by the operation.",
             "default" : "1",
             "enum" : [ "0", "1" ]
           }
         },
-        "description" : "Enter processing array input here to calculate the  request status."
+        "description" : "Processing controls applied when calculating a request status."
       },
       "statusRequestRequest" : {
         "type" : "object",
@@ -1706,7 +1706,7 @@
           "interfaceLevel" : {
             "maxLength" : 8,
             "type" : "string",
-            "description" : "Interface Level",
+            "description" : "TD/OMS interface level. The supported value is V3R0M0.",
             "default" : "V3R0M0",
             "enum" : [ "V3R0M0" ]
           },
@@ -1717,7 +1717,7 @@
             "$ref" : "#/components/schemas/statusData"
           }
         },
-        "description" : "Input schema to calculate the status of the request"
+        "description" : "Payload for calculating a request status, including request identity and processing options."
       },
       "statusData" : {
         "type" : "object",
@@ -1751,61 +1751,61 @@
           "applicationCode" : {
             "maxLength" : 5,
             "type" : "string",
-            "description" : "name of the application",
+            "description" : "Application code to which the new request belongs.",
             "example" : "XMP"
           },
           "requestNumber" : {
             "maxLength" : 10,
             "type" : "string",
-            "description" : "Request Number",
+            "description" : "Request number. Use *GEN to have TD/OMS generate a new request number.",
             "example" : "*GEN"
           },
           "requestType" : {
             "maxLength" : 5,
             "type" : "string",
-            "description" : "Request Type",
+            "description" : "Request type. *DFT selects the application default; *SAME retains the current value.",
             "default" : "*SAME",
             "enum" : [ "*SAME", "*DFT" ]
           },
           "reasonCode" : {
             "maxLength" : 5,
             "type" : "string",
-            "description" : "Reason Code",
+            "description" : "Reason code associated with the request.",
             "default" : "*SAME",
             "enum" : [ null, "*SAME", "*DFT" ]
           },
           "priorityNumeric" : {
             "maxLength" : 5,
             "type" : "string",
-            "description" : "Priority Numeric",
+            "description" : "Numeric priority assigned to the request.",
             "default" : "*SAME",
             "enum" : [ "*SAME", "*DFT" ]
           },
           "userIDOrUserClass" : {
             "maxLength" : 10,
             "type" : "string",
-            "description" : "UserID Or UserClass",
+            "description" : "User ID or user class responsible for the request.",
             "default" : "*SAME",
             "enum" : [ "*SAME", "*CURRENT" ]
           },
           "userAddressDistribution" : {
             "maxLength" : 8,
             "type" : "string",
-            "description" : "User Address Distribution",
+            "description" : "Address or distribution code used to route request notifications.",
             "default" : "*SAME",
             "enum" : [ "*SAME" ]
           },
           "distributedUserID" : {
             "maxLength" : 8,
             "type" : "string",
-            "description" : "Distributed UserID",
+            "description" : "Distributed user ID associated with the request.",
             "default" : "*SAME",
             "enum" : [ "*SAME" ]
           },
           "telephoneNumber" : {
             "maxLength" : 15,
             "type" : "string",
-            "description" : "Telephone Number",
+            "description" : "Telephone number for the request contact.",
             "default" : "*SAME",
             "enum" : [ "*SAME" ]
           },
@@ -1813,7 +1813,7 @@
             "maximum" : 7,
             "exclusiveMaximum" : true,
             "type" : "number",
-            "description" : "Requested Completion Date",
+            "description" : "Requested completion date. 0 clears the date; -1 retains the current value; -2 uses the default.",
             "format" : "zoned(7:0)",
             "default" : -1.0,
             "enum" : [ 0.0, -1.0, -2.0 ]
@@ -1821,7 +1821,7 @@
           "shortRequestDescription" : {
             "maxLength" : 50,
             "type" : "string",
-            "description" : "Short Request Description",
+            "description" : "Short text description for the request.",
             "example" : "Request is added.",
             "default" : "*SAME",
             "enum" : [ "*SAME" ]
@@ -1829,18 +1829,18 @@
           "freeUserSpace" : {
             "maxLength" : 32,
             "type" : "string",
-            "description" : "free User Space",
+            "description" : "Name of the free user space or additional storage location associated with the request.",
             "default" : "*SAME",
             "enum" : [ "*SAME" ]
           },
           "longDescription" : {
             "maxLength" : 65535,
             "type" : "string",
-            "description" : "Error Description",
+            "description" : "Optional detailed text description for the request.",
             "example" : ""
           }
         },
-        "description" : "A request is created using this input schema",
+        "description" : "Request data for creating a new TD/OMS request.",
         "x-pfname" : "OMERR",
         "x-fieldSchemaNameType" : "Normalized",
         "x-library" : "OMSRUN51"
@@ -1858,12 +1858,12 @@
           "updateBuffer" : {
             "maxLength" : 1,
             "type" : "string",
-            "description" : "Specify '1' to update the returned data with the lastest values or '0' to not return the latest task data.",
+            "description" : "Specify '1' to refresh the returned request data with the latest values or '0' to return only the data held by the operation.",
             "default" : "1",
             "enum" : [ "0", "1" ]
           }
         },
-        "description" : "Enter processing array input here for change request"
+        "description" : "Processing controls applied when changing a request."
       },
       "deleteProcessingOption" : {
         "type" : "object",
@@ -1878,12 +1878,12 @@
           "updateBuffer" : {
             "maxLength" : 1,
             "type" : "string",
-            "description" : "Specify '1' to update the returned data with the lastest values or '0' to not return the latest task data.",
+            "description" : "Specify '1' to refresh the returned request data with the latest values or '0' to return only the data held by the operation.",
             "default" : "1",
             "enum" : [ "0", "1" ]
           }
         },
-        "description" : "Enter processing array input here for delete request"
+        "description" : "Processing controls applied when deleting a request."
       },
       "deleteData" : {
         "type" : "object",
@@ -1928,7 +1928,7 @@
             "$ref" : "#/components/schemas/deleteProcessingOption"
           }
         },
-        "description" : "A request is deleted using this schema"
+        "description" : "Payload for deleting a request, including its identity and processing options."
       },
       "copyRequestRequest" : {
         "type" : "object",
@@ -1936,7 +1936,7 @@
           "interfaceLevel" : {
             "maxLength" : 8,
             "type" : "string",
-            "description" : "Interface Level",
+            "description" : "TD/OMS interface level. The supported value is V3R0M0.",
             "default" : "V3R0M0",
             "enum" : [ "V3R0M0" ]
           },
@@ -1947,7 +1947,7 @@
             "$ref" : "#/components/schemas/copyProcessingOption"
           }
         },
-        "description" : "Input schema for coping the request"
+        "description" : "Payload for copying a request, including the source identity and target processing options."
       },
       "connectRequestRequest" : {
         "type" : "object",
@@ -1955,7 +1955,7 @@
           "interfaceLevel" : {
             "maxLength" : 8,
             "type" : "string",
-            "description" : "The interface level must be V3R0M0",
+            "description" : "TD/OMS interface level. The supported value is V3R0M0.",
             "default" : "V3R0M0",
             "enum" : [ "V3R0M0" ]
           },
@@ -1966,7 +1966,7 @@
             "$ref" : "#/components/schemas/connectData"
           }
         },
-        "description" : "Input schema for connecting a task to the request"
+        "description" : "Payload for connecting one or more tasks to a TD/OMS request."
       }
     },
     "responses" : { },
@@ -2033,7 +2033,7 @@
     "securitySchemes" : {
       "JWT" : {
         "type" : "http",
-        "description" : "http JWT token",
+        "description" : "JWT bearer authentication token issued by the TD/OMS authentication service.",
         "scheme" : "bearer",
         "bearerFormat" : "JWT"
       }
