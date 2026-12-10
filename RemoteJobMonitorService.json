@@ -1,8 +1,8 @@
 {
   "openapi" : "3.0.1",
   "info" : {
-    "title" : "Remote Job Monitor API",
-    "description" : "The Remote Job Monitor REST API enables you to  perform all allowed actions on the remote job monitor. You can use this command to close  and reopen the transfer.                                                     ",
+    "title" : "OMS Remote Job Monitor Service",
+    "description" : "The Remote Job Monitor REST Service enables you to  perform all allowed actions on the remote job monitor. You can use this command to close  and reopen the transfer.                                                     ",
     "termsOfService" : "",
     "contact" : {
       "name" : "Remain Software",
@@ -19,7 +19,7 @@
       "object" : "OMQRRJ",
       "library" : "V17T0283",
       "srclibrary" : "V17T0283S",
-      "file" : "RemoteJobMonitorAPI.json"
+      "file" : "RemoteJobMonitorService.json"
     }
   },
   "servers" : [ {
