@@ -1,8 +1,8 @@
 {
   "openapi" : "3.0.1",
   "info" : {
-    "title" : "OMS - Program CALL Api",
-    "description" : "This REST server is used to call different programs used as unofficial API's in the TD/OMS database. \r\n\r\nPlease look at the paths and schemas to discover the program to be called.",
+    "title" : "OMS Program Call Service",
+    "description" : "This service provides REST access to IBM i programs that perform TD/OMS operations.\r\n\r\nA request identifies the interface level, program library, program name, library list, and input parameters. The response contains the execution status, an extended message, and output parameter values.\r\n\r\nUse `/callRequest` to call a TD/OMS IBM i program.",
     "termsOfService" : "",
     "contact" : {
       "name" : "Remain Software",
@@ -19,27 +19,27 @@
       "object" : "OMRPGM",
       "library" : "V17T0165",
       "srclibrary" : "V17T0165S",
-      "file" : "programcall.json"
+      "file" : "ProgramCallService.json"
     }
   },
   "servers" : [ {
     "url" : "{protocol}://{host}:{port}/{library}/OMRPGM",
-    "description" : "A dynamic https host",
+    "description" : "A dynamic https host.",
     "variables" : {
       "host" : {
-        "description" : "The host serving the API",
+        "description" : "The host serving the API.",
         "default" : "plato.remainsoftware.com"
       },
       "library" : {
-        "description" : "TD/OMS Library",
+        "description" : "TD/OMS library.",
         "default" : "OMS"
       },
       "port" : {
-        "description" : "The port to which server is listening",
+        "description" : "Port on which the TD/OMS REST server is listening.",
         "default" : "45011"
       },
       "protocol" : {
-        "description" : "Protocol",
+        "description" : "Protocol.",
         "default" : "https",
         "enum" : [ "https", "http" ]
       }
@@ -50,14 +50,14 @@
   } ],
   "paths" : {
     "/callRequest" : {
-      "summary" : "call request",
-      "description" : "It have Details of program to be called and values of it parameters",
+      "summary" : "Call an IBM i program.",
+      "description" : "Calls a TD/OMS IBM i program with the supplied parameters.",
       "post" : {
-        "summary" : "Call Request",
-        "description" : "Details of Program and its parameters.",
+        "summary" : "Call an IBM i program.",
+        "description" : "Identifies the target IBM i program with `programLibrary` and `program`. It supplies the parameter names and values that the program requires.",
         "operationId" : "callRequest",
         "requestBody" : {
-          "description" : "Call Request",
+          "description" : "Specify the interface level, library list, target program, and named parameters.",
           "content" : {
             "application/json" : {
               "schema" : {
@@ -65,7 +65,7 @@
               },
               "examples" : {
                 "programCallRequest" : {
-                  "summary" : "How to sepecify program to be called and its parameters.",
+                  "summary" : "Program-call request example.",
                   "value" : {
                     "interfaceLevel" : "V16R1M0",
                     "libraryList" : [ "" ],
@@ -99,7 +99,7 @@
         },
         "responses" : {
           "200" : {
-            "description" : "OK",
+            "description" : "The program call is complete. The response contains the status, message, and output parameter values.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -107,7 +107,7 @@
                 },
                 "examples" : {
                   "response200" : {
-                    "summary" : "sucessfull Api call",
+                    "summary" : "Successful program-call response example.",
                     "value" : {
                       "status" : "*NORM",
                       "extendedMessage" : {
@@ -115,7 +115,7 @@
                         "messageId" : "OMQD588",
                         "messageType" : "",
                         "messageData" : "OMSXMP    OMX942C",
-                        "messageText" : "Program OMSXMP/OMX942C is called successfully. &N Cause . . . . . :   Your requst has been completed successfully. &N Recovery. . . . :   None required.",
+                        "messageText" : "Program OMSXMP/OMX942C was called successfully. Cause: The request completed successfully. Recovery: No action is required.",
                         "field" : ""
                       },
                       "parameters" : [ {
@@ -144,7 +144,7 @@
             }
           },
           "400" : {
-            "description" : "something went wrong",
+            "description" : "The request is invalid or the program call failed. The response contains one or more TD/OMS messages.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -152,13 +152,13 @@
                 },
                 "examples" : {
                   "response400" : {
-                    "summary" : "Something went wrong",
+                    "summary" : "Invalid parameter-name response example.",
                     "value" : [ {
                       "messageFile" : "OMSAPI",
                       "messageId" : "OMQD587",
                       "messageType" : "E",
                       "messageData" : "1",
-                      "messageText" : "Parameter name at sequence 1 is Invalid. \n Cause . . . . . :   Parameter name does not match with parameter name in database.  \nRecovery  . . . :   Correct the parameter and try your request again.",
+                      "messageText" : "The parameter name at sequence 1 is invalid. Cause: The parameter name does not match a parameter name in the database. Action: Correct the parameter name and retry the request.",
                       "field" : "parameterName"
                     } ]
                   }
@@ -167,7 +167,7 @@
             }
           },
           "401" : {
-            "description" : "not authorized",
+            "description" : "Authentication failed. The JWT bearer token is missing, invalid, or expired. Sign in again and retry the request.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -175,13 +175,13 @@
                 },
                 "examples" : {
                   "response401" : {
-                    "summary" : "Not authorized",
+                    "summary" : "Unauthorized response example.",
                     "value" : {
                       "messageFile" : "OMSAPI",
                       "messageId" : "OMQF201",
                       "messageType" : "E",
                       "messageData" : "",
-                      "messageText" : "Unauthorized or expired token. Please login again.",
+                      "messageText" : "Authentication failed. The JWT bearer token is missing, invalid, or expired. Sign in again.",
                       "field" : ""
                     }
                   }
@@ -208,48 +208,49 @@
           "interfaceLevel" : {
             "maxLength" : 8,
             "type" : "string",
-            "description" : "Interface level",
+            "description" : "Select the TD/OMS interface level for the program-call payload.",
             "default" : "V16R1M0",
             "enum" : [ "V16R1M0" ]
           },
           "libraryList" : {
             "maxItems" : 25,
             "type" : "array",
-            "description" : "Library List",
+            "description" : "Enter the IBM i libraries that TD/OMS uses to resolve objects. An empty string represents an unused list entry.",
             "example" : "",
             "items" : {
-              "type" : "string"
+              "type" : "string",
+              "description" : "Enter an IBM i library name. Use an empty string for an unused list entry."
             }
           },
           "programLibrary" : {
             "maxLength" : 10,
             "type" : "string",
-            "description" : "Library of the program.",
+            "description" : "Enter the IBM i library that contains the program. Use `*LIBL` to search the current library list.",
             "default" : "*LIBL",
             "enum" : [ "*LIBL" ]
           },
           "program" : {
             "type" : "string",
-            "description" : "IBMi program name",
+            "description" : "Enter the name of the IBM i program.",
             "example" : "OMX942C"
           },
           "parameters" : {
             "maxItems" : 50,
             "type" : "array",
-            "description" : "List of parameter names and values",
+            "description" : "Enter the named parameters that TD/OMS sends to the IBM i program.",
             "items" : {
               "$ref" : "#/components/schemas/parameter"
             }
           }
         },
-        "description" : "The call request"
+        "description" : "Contains the TD/OMS interface, target IBM i program, library list, and program parameters."
       },
       "callResponse" : {
         "type" : "object",
         "properties" : {
           "status" : {
             "type" : "string",
-            "description" : "Return Status"
+            "description" : "Indicates the TD/OMS execution status. `*NORM` means normal completion. `*TERM` means that an error terminated the request."
           },
           "extendedMessage" : {
             "$ref" : "#/components/schemas/extendedmessage"
@@ -257,13 +258,13 @@
           "parameters" : {
             "maxItems" : 50,
             "type" : "array",
-            "description" : "return values of parameters",
+            "description" : "Contains the parameter names and values that the IBM i program returns.",
             "items" : {
               "$ref" : "#/components/schemas/parameter"
             }
           }
         },
-        "description" : "The call request"
+        "description" : "Contains the execution status, a TD/OMS message, and output parameter values."
       },
       "extendedmessage" : {
         "type" : "object",
@@ -271,40 +272,40 @@
           "messageFile" : {
             "maxLength" : 10,
             "type" : "string",
-            "description" : "Message File"
+            "description" : "Identifies the TD/OMS message file that contains the message."
           },
           "messageId" : {
             "maxLength" : 7,
             "type" : "string",
-            "description" : "Message Id"
+            "description" : "Shows the TD/OMS message identifier."
           },
           "messageType" : {
             "maxLength" : 1,
             "type" : "string",
-            "description" : "Message type"
+            "description" : "Shows the IBM i message type, such as informational or error."
           },
           "messageData" : {
             "maxLength" : 80,
             "type" : "string",
-            "description" : "Message Data"
+            "description" : "Contains replacement data for the TD/OMS message."
           },
           "messageText" : {
             "maxLength" : 644,
             "type" : "string",
-            "description" : "Message Text"
+            "description" : "Contains the text of the TD/OMS informational or error message."
           },
           "field" : {
             "maxLength" : 50,
             "type" : "string",
-            "description" : "Field"
+            "description" : "Identifies the request field associated with the message. It is empty when no field is associated."
           }
         },
-        "description" : "Error message Details"
+        "description" : "Contains details of a TD/OMS informational or error message."
       },
       "errorResponse" : {
         "maxItems" : 50,
         "type" : "array",
-        "description" : "Error Response Details",
+        "description" : "Contains TD/OMS messages that describe an invalid request or a failed program call.",
         "items" : {
           "$ref" : "#/components/schemas/extendedmessage"
         }
@@ -315,22 +316,22 @@
           "name" : {
             "maxLength" : 100,
             "type" : "string",
-            "description" : "parameter name"
+            "description" : "Enter or return the name of the IBM i program parameter."
           },
           "value" : {
             "maxLength" : 9999,
             "type" : "string",
-            "description" : "parameter value."
+            "description" : "Enter or return the value of the IBM i program parameter."
           }
         },
-        "description" : "parameter Values."
+        "description" : "Contains a parameter name and its related value."
       }
     },
     "responses" : { },
     "securitySchemes" : {
       "JWT" : {
         "type" : "http",
-        "description" : "JWT security",
+        "description" : "Use a valid JWT bearer token to call the TD/OMS Program Call Service.",
         "name" : "JWT",
         "scheme" : "bearer",
         "bearerFormat" : "JWT"
