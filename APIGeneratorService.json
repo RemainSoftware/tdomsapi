@@ -1,8 +1,8 @@
 {
   "openapi" : "3.0.1",
   "info" : {
-    "title" : "OMS - Remain API Generator",
-    "description" : "The OMS - Remain API Generator is a RESTful API provided by Remain Software that facilitates the generation of API program skeletons. It allows users to specify various parameters such as object masks, libraries, specifications, and generation types to customize the creation process. The API processes the input parameters and returns the status of the generation along with details of the generated objects.",
+    "title" : "OMS API Generator Service",
+    "description" : "Use this service to create API program source from an OpenAPI Specification. Set the target object, source location, and generation mode. You can also select a path. The response gives the result and details of the generated objects.",
     "termsOfService" : "https://remainsoftware.com/terms-and-conditions",
     "contact" : {
       "name" : "Remain Software",
@@ -22,37 +22,38 @@
     }
   },
   "externalDocs" : {
-    "description" : " This document describes how you can generate OpenAPI specifications. In combination with the generator you are able to also generate RPGLE programs from this specification.",
+    "description" : "Read this guide to create an OpenAPI Specification for the generator. The generator can also create RPGLE programs from the specification.",
     "url" : "https://remainsoftware.com/wiki/index.php/RESTGEN:OpenAPI_Studio_Integration"
   },
   "servers" : [ {
     "url" : "{protocol}://{host}:{port}/generator",
-    "description" : "TD/OMS generator server",
+    "description" : "URL for the TD/OMS API Generator service.",
     "variables" : {
       "host" : {
+        "description" : "Name or address of the API Generator server.",
         "default" : "plato"
       },
       "protocol" : {
-        "description" : "",
+        "description" : "Protocol for the connection to the server.",
         "enum" : [ "http", "https" ],
         "default" : "http"
       },
       "port" : {
-        "description" : "",
+        "description" : "Port used by the API Generator server.",
         "default" : "45011"
       }
     }
   } ],
   "paths" : {
     "/ExtendedPath" : {
-      "summary" : "OMS - API Generator",
+      "summary" : "Generate API program source",
       "post" : {
         "tags" : [ "OMN001" ],
-        "summary" : "Remain API Generator",
-        "description" : "GET: your description here",
+        "summary" : "Generate program source from an OpenAPI Specification",
+        "description" : "Create API program source from an OpenAPI Specification. Send the specification as text or give its file path. Set the generation mode to `CLIENT` or `SERVER`. If the specification has more than one path, set `pathName` to select one.",
         "operationId" : "OMN001",
         "requestBody" : {
-          "description" : "Post Method",
+          "description" : "Generation options and OpenAPI Specification.",
           "content" : {
             "application/json" : {
               "schema" : {
@@ -64,7 +65,7 @@
         },
         "responses" : {
           "200" : {
-            "description" : "return code 200 response",
+            "description" : "Result of the request. It includes the status, message, and generated objects.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -74,13 +75,13 @@
             }
           },
           "400" : {
-            "description" : "Bad Request from Client GET request"
+            "description" : "The request has invalid or unsupported input."
           },
           "500" : {
-            "description" : "Internal server error"
+            "description" : "The server could not process the request because of an internal error."
           },
           "default" : {
-            "description" : "Unexpected error occured"
+            "description" : "An error occurred that is not listed above."
           }
         }
       }
@@ -93,6 +94,7 @@
         "properties" : {
           "objects" : {
             "type" : "array",
+            "description" : "Objects generated or reported by the service.",
             "items" : {
               "$ref" : "#/components/schemas/object"
             }
@@ -100,92 +102,92 @@
           "message" : {
             "maxLength" : 500,
             "type" : "string",
-            "description" : "Application code",
+            "description" : "Text that explains the result.",
             "example" : "Generation completed normally"
           },
           "status" : {
             "maxLength" : 10,
             "type" : "string",
-            "description" : "Result status. \r\n\r\n*NORM - Normal ending\r\n*TERM - Failed. See the message for the cause",
+            "description" : "Status of generation. `*NORM` means generation ended normally. `*TERM` means generation failed. See `message` for details.",
             "example" : "*NORM",
             "default" : "*NORM"
           }
         },
-        "description" : "Result of the API call"
+        "description" : "Status and message for the request, with details of generated objects."
       },
       "input" : {
         "type" : "object",
         "properties" : {
           "generate" : {
             "type" : "boolean",
-            "description" : "Generate the main program skeleton.",
+            "description" : "Set to true to generate the main program skeleton.",
             "example" : true
           },
           "object" : {
             "maxLength" : 7,
             "type" : "string",
-            "description" : "The mask of the generated program. For example LOGIN.",
+            "description" : "Name or mask for the generated program.",
             "example" : "LOGIN"
           },
           "library" : {
             "maxLength" : 10,
             "type" : "string",
-            "description" : "target object library",
+            "description" : "Library for the generated object.",
             "example" : "DEVLIB"
           },
           "sourceLibrary" : {
             "maxLength" : 10,
             "type" : "string",
-            "description" : "The name of the source library, in case the library is omitted, the object library will be used as the source library.",
+            "description" : "Library for the generated source. If you do not set this value, the service uses the target object library.",
             "example" : "DEVLIB"
           },
           "specification" : {
             "maxLength" : 9999999,
             "type" : "string",
-            "description" : "This will keep the open api specification. Mutually exclusive with specificationPath.",
+            "description" : "OpenAPI Specification text. Do not set `specificationPath` when you set this field.",
             "example" : "{ \"openapi\": \"3.0.1\", \"info\": { \"title\": \"Sample API\" }, \"paths\": {} }"
           },
           "sourcePath" : {
             "maxLength" : 640,
             "type" : "string",
-            "description" : "The path of the generated source in case the source must be generated in the IFS. ",
+            "description" : "IFS path for the generated source. Use this field when the source must be in the IFS.",
             "example" : "/usr/local/src/generated"
           },
           "specificationPath" : {
             "maxLength" : 640,
             "type" : "string",
-            "description" : "This will keep the open api specification location path. Mutually exclusive with specification.",
+            "description" : "Path to the OpenAPI Specification file. Do not set `specification` when you set this field.",
             "example" : "/configs/api_spec.json"
           },
           "description" : {
             "maxLength" : 100,
             "type" : "string",
-            "description" : "Description of generated \r\nsource member.",
+            "description" : "Text for the generated source member.",
             "example" : "Login Rest API",
             "default" : "Program description"
           },
           "pathName" : {
             "maxLength" : 500,
             "type" : "string",
-            "description" : "This will keep the specific path name to be generate among the multiple paths.",
+            "description" : "Path to generate from the OpenAPI Specification. Use this field when the specification has more than one path.",
             "example" : "/login/"
           },
           "callType" : {
             "maxLength" : 10,
             "type" : "string",
-            "description" : "This will keep the callType deatils.It has two values either CGI or ILEASTIC.",
+            "description" : "Call interface for the generated program. Set to `CGI` or `ILEASTIC`.",
             "example" : "CGI",
             "enum" : [ "CGI", "ILEASTIC" ]
           },
           "generationType" : {
             "maxLength" : 10,
             "type" : "string",
-            "description" : "It will keep the generationType details. It has two values either CLIENT or SERVER.",
+            "description" : "Type of program to generate. Set to `CLIENT` or `SERVER`.",
             "example" : "SERVER",
             "enum" : [ "CLIENT", "SERVER" ]
           }
         },
-        "description" : "Input for the API generator."
+        "description" : "Values that control API program generation."
       },
       "object" : {
         "type" : "object",
@@ -193,70 +195,70 @@
           "detail" : {
             "maxLength" : 10,
             "type" : "string",
-            "description" : "This is filled in case it is a member or a message",
+            "description" : "Extra detail for the object, such as a member or message name.",
             "example" : "LOGIN"
           },
           "ifsSource" : {
             "maxLength" : 500,
             "type" : "string",
-            "description" : "The source of the object in case it is generated it in the IFS.",
+            "description" : "IFS path to the source for this object. This value applies when the source is in the IFS.",
             "example" : "/src/ifs/path"
           },
           "library" : {
             "maxLength" : 10,
             "type" : "string",
-            "description" : "The library of the generated object.",
+            "description" : "Library that contains the object.",
             "example" : "DEV"
           },
           "name" : {
             "maxLength" : 10,
             "type" : "string",
-            "description" : "The name of the generated object",
+            "description" : "Name of the object.",
             "example" : "LOGIN"
           },
           "sourceFile" : {
             "maxLength" : 10,
             "type" : "string",
-            "description" : "The sourcefile of the generated object (can be blanks)\r\n",
+            "description" : "Source file that contains the source. This value can be blank.",
             "example" : "QRPGLESRC"
           },
           "sourceLibrary" : {
             "maxLength" : 10,
             "type" : "string",
-            "description" : "The source library of the generated object (can be blanks)",
+            "description" : "Library that contains the source. This value can be blank.",
             "example" : "DEV"
           },
           "sourceMember" : {
             "maxLength" : 10,
             "type" : "string",
-            "description" : "The source memberof the generated object (can be blanks)",
+            "description" : "Source member that contains the source. This value can be blank.",
             "example" : "LOGIN"
           },
           "ifsObject" : {
             "maxLength" : 640,
             "type" : "string",
-            "description" : "Full IFS path name",
+            "description" : "Full IFS path to the object.",
             "example" : "/ifs/order/api/login.rpgle"
           },
           "type" : {
             "maxLength" : 10,
             "type" : "string",
-            "description" : "Type of the generated object.",
+            "description" : "Type of the object.",
             "example" : "*PGM"
           },
           "generated" : {
             "type" : "boolean",
-            "description" : "True if the object was generated",
+            "description" : "Set to true if the service generated this object.",
             "example" : true
           }
         },
-        "description" : "Object Schema"
+        "description" : "Details of an object generated or reported by the service."
       }
     },
     "responses" : { },
     "examples" : {
       "example71" : {
-        "summary" : "example",
+        "summary" : "Example API generator request",
         "value" : {
           "library" : "www",
           "prototypeSourceFile" : "www",
