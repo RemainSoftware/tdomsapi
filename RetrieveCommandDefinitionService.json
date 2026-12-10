@@ -1,8 +1,8 @@
 {
   "openapi" : "3.0.1",
   "info" : {
-    "title" : "Retrieve Command Definition API",
-    "description" : "The Retrieve Command Definition API retrieves information from a CL command (*CMD) object and generates XML (Extensible Markup Language) source statements which describe the command. ",
+    "title" : "OMS Retrieve Command Definition Service",
+    "description" : "Retrieves the definition of an IBM i Control Language (CL) command object and returns the definition as XML.",
     "termsOfService" : "",
     "contact" : {
       "name" : "Remain Software",
@@ -19,15 +19,15 @@
       "object" : "OMQRRD",
       "library" : "V17T0073",
       "srclibrary" : "V17T0073S",
-      "file" : "RetrieveCommandDefinitionAPI.json"
+      "file" : "RetrieveCommandDefinitionService.json"
     }
   },
   "servers" : [ {
     "url" : "{protocol}://{host}:{port}/{library}/OMQRRD",
-    "description" : "A dynamic http host.",
+    "description" : "A dynamic https/http host.",
     "variables" : {
       "host" : {
-        "description" : "The host serves the API.",
+        "description" : "The hostname of the server that hosts the API.",
         "default" : "plato.remainsoftware.com"
       },
       "library" : {
@@ -35,12 +35,12 @@
         "default" : "OMS"
       },
       "protocol" : {
-        "description" : "Protocol",
+        "description" : "The protocol used to connect to the API server.",
         "default" : "https",
         "enum" : [ "https", "http" ]
       },
       "port" : {
-        "description" : "The port to which server is listening.",
+        "description" : "The port on which the API server listens.",
         "default" : "45011"
       }
     }
@@ -51,11 +51,11 @@
   "paths" : {
     "/retrieve" : {
       "post" : {
-        "summary" : "RetrieveCommandDefinitionAPI API.",
-        "description" : "operation description",
+        "summary" : "Retrieve a CL command definition",
+        "description" : "Retrieves the definition of the specified CL command and returns it as generated XML. The request identifies the command by name and library.",
         "operationId" : "retrieve",
         "requestBody" : {
-          "description" : "Use this input schema to add the new conversion definition.",
+          "description" : "The CL command name and library to use when retrieving the command definition.",
           "content" : {
             "application/json" : {
               "schema" : {
@@ -63,7 +63,7 @@
               },
               "examples" : {
                 "retrieve" : {
-                  "summary" : "How to specify the retrieve request input parameters value.",
+                  "summary" : "Retrieve a command from the library list",
                   "value" : {
                     "commandName" : "WRKSPLF",
                     "commandLibrary" : "*LIBL"
@@ -76,7 +76,7 @@
         },
         "responses" : {
           "200" : {
-            "description" : "OK",
+            "description" : "The command definition was retrieved. The response includes the service status, a message, and the generated XML.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -84,7 +84,7 @@
                 },
                 "examples" : {
                   "response200" : {
-                    "summary" : "Response to a successful API call.",
+                    "summary" : "Command definition retrieved successfully",
                     "value" : {
                       "status" : "*NORM",
                       "message" : {
@@ -102,7 +102,7 @@
             }
           },
           "400" : {
-            "description" : "Something went wrong.",
+            "description" : "The command could not be retrieved. The response contains the service status and error message details.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -110,7 +110,7 @@
                 },
                 "examples" : {
                   "response400" : {
-                    "summary" : "Something went wrong.",
+                    "summary" : "The requested command was not found",
                     "value" : {
                       "status" : "*TERM",
                       "messages" : {
@@ -127,7 +127,7 @@
             }
           },
           "401" : {
-            "description" : "Not authorized.",
+            "description" : "Authentication is missing, invalid, or expired. Provide a valid bearer JWT and retry the request.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -135,7 +135,7 @@
                 },
                 "examples" : {
                   "response401" : {
-                    "summary" : "Not authorized.",
+                    "summary" : "Bearer token is missing or expired",
                     "value" : {
                       "messageFile" : "OMSAPI",
                       "messageId" : "OMQF201",
@@ -167,17 +167,17 @@
           "commandName" : {
             "maxLength" : 10,
             "type" : "string",
-            "description" : "Enter the command name for which definition has to be retrieved."
+            "description" : "Name of the CL command whose definition is to be retrieved. The value can contain up to 10 characters."
           },
           "commandLibrary" : {
             "maxLength" : 10,
             "type" : "string",
-            "description" : "Enter the name of the library from which command has to be referred. The default value is *LIBL.",
+            "description" : "Library selection for the command lookup. This schema currently permits only *LIBL, which searches the job's library list.",
             "default" : "*LIBL",
             "enum" : [ "*LIBL" ]
           }
         },
-        "description" : "Request data to retrieve the command definition."
+        "description" : "Parameters identifying the CL command to retrieve."
       },
       "extendedMessage" : {
         "type" : "object",
@@ -185,30 +185,30 @@
           "messageFile" : {
             "maxLength" : 10,
             "type" : "string",
-            "description" : "The message file."
+            "description" : "Name of the message file associated with the returned message."
           },
           "messageId" : {
             "maxLength" : 7,
             "type" : "string",
-            "description" : "The message id."
+            "description" : "Identifier of the message in the message file."
           },
           "messageType" : {
             "maxLength" : 1,
             "type" : "string",
-            "description" : "The message type 'E' indicates an error message, while 'N' indicates a normal message with no error."
+            "description" : "Type of message returned by the service; for example, E indicates an error and N indicates a normal informational message."
           },
           "messageData" : {
             "maxLength" : 80,
             "type" : "string",
-            "description" : "The message substitution data."
+            "description" : "Substitution data associated with the message identifier."
           },
           "messageText" : {
             "maxLength" : 644,
             "type" : "string",
-            "description" : "The human readable message text."
+            "description" : "Human-readable text describing the message."
           }
         },
-        "description" : "The return messages."
+        "description" : "Details for a service message, including its identifier, type, substitution data, and text."
       },
       "errorResponse" : {
         "type" : "object",
@@ -220,7 +220,7 @@
             "$ref" : "#/components/schemas/extendedMessage"
           }
         },
-        "description" : "This will return the error information."
+        "description" : "Error response containing the service status and message details."
       },
       "response" : {
         "type" : "object",
@@ -234,22 +234,22 @@
           "generatedXML" : {
             "maxLength" : 65536,
             "type" : "string",
-            "description" : "It contains the generated XML output."
+            "description" : "XML representation of the retrieved CL command definition."
           }
         },
-        "description" : "This will return the response data."
+        "description" : "Successful response containing the service status, message details, and generated command-definition XML."
       },
       "status" : {
         "maxLength" : 5,
         "type" : "string",
-        "description" : "returns the status of the api request."
+        "description" : "Service outcome status for the request, such as *NORM for normal completion or *TERM when processing terminates with an error."
       }
     },
     "responses" : { },
     "securitySchemes" : {
       "JWT" : {
         "type" : "http",
-        "description" : "JWT security",
+        "description" : "Authenticate requests using a JSON Web Token (JWT) in the HTTP Authorization bearer scheme.",
         "scheme" : "bearer",
         "bearerFormat" : "JWT"
       }
